@@ -1,0 +1,107 @@
+Impementação Oracle
+Projeto Site-Curriculo - Andamento
+
+Pré-requisitos:
+
+Você já tem a imagem Docker do seu site (tutusvip/meu-site-curriculo:v1) publicada no Docker Hub.
+
+Você tem uma conta no Oracle Cloud Infrastructure (OCI) e habilitou o plano Pay-As-You-Go (PAYG) para ter acesso total aos recursos Always Free da arquitetura Arm (sem cobrança, desde que você use apenas os limites gratuitos).
+
+📋 Lista de Etapas para o Deploy no Oracle Cloud
+Etapa 1: Criar a Máquina Virtual (VM) Always Free
+Onde seu contêiner será executado.
+
+Acessar o Console: Faça login no Console do OCI.
+
+Criar Instância: Navegue até Compute (Computação) → Instances (Instâncias) e clique em Create Instance (Criar Instância).
+
+Configurar o Nome: Dê um nome fácil de identificar (ex: VM-Docker-Curriculo).
+
+Escolher a Imagem (OS): Em Image and shape, clique em Change Image e selecione uma imagem Linux, como Ubuntu ou Oracle Linux.
+
+Escolher a Forma (Shape): Clique em Change Shape e selecione a forma mais generosa:
+
+Instance Type: Virtual Machine
+
+Shape Series: Ampere A1
+
+Shape: VM.Standard.A1.Flex (Configure a OCPU Count para 4 e Memory para 24 GB para garantir os recursos máximos do Always Free).
+
+Configurar Rede: Certifique-se de que a VM esteja em uma VCN (Rede Virtual) e que a opção "Assign a public IP address" (Atribuir um endereço IP público) esteja marcada.
+
+Adicionar Chave SSH: Em Add SSH keys, você precisará gerar ou carregar sua chave pública SSH. Você precisará da chave privada para se conectar à VM mais tarde.
+
+Criar: Clique em Create. Aguarde alguns minutos até que o status mude para Running (Em Execução).
+
+Etapa 2: Configurar Regras de Firewall (Security List)
+Garantir que a internet possa acessar o seu site.
+
+Encontrar a VCN: Na página da sua nova VM, clique no nome da VCN e depois no Subnet (Sub-rede) onde a VM está.
+
+Acessar a Security List: Clique na Security List (Lista de Segurança) associada à sub-rede.
+
+Adicionar Regra de Entrada (Ingress Rule): Clique em Add Ingress Rules e adicione as seguintes regras:
+
+Para HTTP (Porta 80):
+
+Source CIDR: 0.0.0.0/0 (Permite acesso de qualquer lugar da internet)
+
+Destination Port Range: 80
+
+Para HTTPS (Porta 443):
+
+Source CIDR: 0.0.0.0/0
+
+Destination Port Range: 443
+
+(Se você for usar um balanceador de carga no futuro ou um serviço como Let's Encrypt para HTTPS, precisará desta porta aberta).
+
+Etapa 3: Acessar a VM e Instalar o Docker
+Conectando-se ao seu servidor e preparando-o para o container.
+
+Obter o IP Público: Na página da sua VM, anote o Public IP Address (Endereço IP Público).
+
+Conectar via SSH: Abra seu terminal local e conecte-se à VM usando o usuário padrão (geralmente ubuntu ou opc dependendo da imagem que você escolheu) e sua chave privada:
+
+Bash
+
+ssh -i /caminho/para/sua/chave_privada.key ubuntu@<SEU_IP_PUBLICO_OCI>
+Instalar o Docker: Uma vez conectado, execute os comandos para instalar o Docker na VM (o exemplo abaixo é para Ubuntu/Debian):
+
+Bash
+
+# Atualizar pacotes
+sudo apt update
+# Instalar pacotes de pré-requisito e Docker
+sudo apt install docker.io -y
+# Adicionar o usuário atual ao grupo docker para executar comandos sem 'sudo'
+sudo usermod -aG docker $USER
+# Aplicar o novo grupo (você precisará sair e reconectar-se ou usar 'newgrp docker')
+newgrp docker
+Etapa 4: Puxar e Rodar o Contêiner
+Executando o seu projeto.
+
+Puxar a Imagem: Puxe a imagem do seu site que está no Docker Hub (use seu nome de usuário tutusvip):
+
+Bash
+
+docker pull tutusvip/meu-site-curriculo:v1
+Rodar o Contêiner: Inicie o contêiner, mapeando a porta 80 do host (a VM) para a porta 80 do contêiner (onde o Nginx está):
+
+Bash
+
+docker run -d -p 80:80 --name site-curr tutusvip/meu-site-curriculo:v1
+Nota: Se você escolheu outra porta no comando docker run da sua máquina local (como 8080), você usaria docker run -d -p 80:<SUA_PORTA>. Mas usar a porta 80 no OCI é o ideal para acesso direto via HTTP.
+
+Etapa 5: Verificar o Acesso
+Verificar o Container: No terminal da VM, confirme se o container está rodando:
+
+Bash
+
+docker ps
+Você deve ver o container site-curr com o status Up.
+
+Acessar pelo Navegador: Abra o navegador e insira o endereço IP Público da sua VM:
+
+http://<SEU_IP_PUBLICO_OCI>
+Seu site deve aparecer. Com isso, seu projeto está contêinerizado e rodando publicamente 24/7 no Oracle Cloud, sem custos.
