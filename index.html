@@ -1,182 +1,163 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seu Nome | Currículo Profissional</title>
-    
-    <link rel="stylesheet" href="style.css"> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thales Sousa | Engenheiro de Dados</title>
+  <meta name="description" content="Thales Sousa, Engenheiro de Dados em Brasília. Pipelines ETL em Python e Pentaho, Arquitetura Medallion em PostgreSQL, Power BI e IA generativa (RAG e agentes).">
+  <meta property="og:title" content="Thales Sousa | Engenheiro de Dados">
+  <meta property="og:description" content="Pipelines ETL, Arquitetura Medallion, Power BI e IA generativa.">
+  <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/images/foto-perfil.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    
-    <header id="header">
-        <img src="assets/images/foto-perfil.jpg" alt="Sua Foto de Perfil" class="profile-photo">
-        <h1>Thales Sousa Lima</h1>
-        <h2>Analista de Dados Júnior</h2>
-        <nav>
-            <ul>
-                <li><a href="#sobre">Sobre Mim</a></li>
-                <li><a href="#experiencia">Experiência</a></li>
-                <li><a href="#certificados">Certificados</a></li>
-                <li><a href="#contato">Contatos</a></li> 
-                </ul>
-        </nav>
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-    </header>
-
-    <main>
-        
-<section id="sobre" class="section-content">
-    <h3>👋 Olá, eu sou Thales!</h3>
-    
-    <p>
-        Sou Analista de Dados Júnior focado em transformar dados em soluções de negócio acionáveis e insights estratégicos. Minha base sólida em Análise Exploratória de Dados (EDA) e Estatística me permite descobrir padrões e gerar valor a partir de grandes volumes de informação.
+  <header class="hero">
+    <div class="hero-id">
+      <img src="assets/images/foto-perfil.jpg" alt="Foto de Thales Sousa" class="foto" width="96" height="96">
+      <p class="local">Brasília, DF · remoto ou híbrido</p>
+    </div>
+    <h1>Thales Sousa</h1>
+    <p class="cargo">Engenheiro de Dados</p>
+    <p class="resumo">
+      Construo pipelines que levam dados de ERPs, CRMs e APIs até painéis e agentes de IA:
+      ETL em Python e Pentaho, Arquitetura Medallion em PostgreSQL, monitoramento das cargas
+      e Power BI. Também desenvolvo aplicações de IA generativa com RAG e agentes.
     </p>
-    
-    <p>
-        Combino minha proficiência em Python para manipulação e análise de dados com habilidades em Engenharia de Dados (ETL) e Business Intelligence (BI), garantindo a criação de pipelines eficientes e a visualização clara dos resultados.
-    </p>
+    <nav class="acoes" aria-label="Contato">
+      <a class="botao principal" href="mailto:thales.sousa.lima23@gmail.com">Enviar e-mail</a>
+      <a class="botao" href="https://www.linkedin.com/in/thales-sousa-249062234/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="botao" href="https://github.com/Tutusvip" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
 
-    <h4>Principais Stacks e Competências:</h4>
-    
-    <ul>
-        <li>Análise de Dados & BI: Ciência de Dados, Power BI, Dashboards Interativos (Metabase), Análise Exploratória de Dados.</li>
-        <li>Linguagens & Ferramentas: Python, SQL, Docker, Pentaho Data Integration (PDI).</li>
-        <li>Fundamentos & Métodos: Estatística, Matemática, Scrum (Certificado SFC™).</li>
-        <li>Engenharia de Dados: ETL (Extração, Transformação e Carga), Pipeline de Dados, Integração de Dados (PDI).</li>
-    </ul>
+  <main id="conteudo">
 
-    <h4>Minhas Principais Habilidades:</h4>
-    <ul>
-        <li>HTML5 e CSS3 (Sass/Less)</li>
-        <li>JavaScript (ES6+)</li>
-        <li>React</li>
-        <li>Git e GitHub</li>
-        <li>Resolução de Problemas</li>
-    </ul>
-</section>
+    <section aria-labelledby="t-projetos">
+      <h2 id="t-projetos">Projetos</h2>
 
-    <section id="experiencia" class="section-content">
-    <h3>💼 Experiência Profissional</h3>
-    
-    <div class="experiencia-item">
-        <h4>Analista de dados</h4>
-        <p class="empresa-periodo">
-            Nature Tabacos &bull; Autônomo | Set de 2025 - o momento &bull; 3 meses
+      <article class="projeto destaque">
+        <h3><a href="https://github.com/Tutusvip/dataops-sentinel" target="_blank" rel="noopener">DataOps Sentinel</a></h3>
+        <p>
+          Auditor de governança para PostgreSQL e para o ETL que o alimenta. Funciona como servidor MCP,
+          para agentes de IA, e como linha de comando, para pessoas e CI. Ele verifica nomenclatura, camadas
+          (raw, trusted e refined), qualidade de SQL, segurança e qualidade de dados, e devolve cada achado
+          com o SQL de correção sugerido. Nunca altera o banco.
         </p>
-        <p class="localizacao">
-            Brasília, Distrito Federal, Brasil &bull; Remota
-        </p>
-        
-        <ul class="responsabilidades">
-            <li>Desenvolvimento e implementação de modelos de banco de dados.</li>
-            <li>Criação de Dashboards no Power BI para visualização e acompanhamento de dados.</li>
+        <ul class="fatos">
+          <li><strong>67</strong> regras</li>
+          <li><strong>700+</strong> testes automatizados</li>
+          <li>Validado em um banco de produção com <strong>~250</strong> tabelas</li>
         </ul>
-        
-        <p class="tecnologias">
-            <span class="tag-tecnologia">Microsoft Power BI</span>
+        <p class="stack">Python · PostgreSQL · MCP · Pentaho · dbt · Airflow · Docker · pytest</p>
+      </article>
+
+      <article class="projeto">
+        <h3><a href="https://github.com/Tutusvip/neuralpdf-intelligence" target="_blank" rel="noopener">NeuralPDF Intelligence</a></h3>
+        <p>
+          Plataforma para conversar com documentos PDF. Combina busca híbrida (texto e semântica, com
+          reranking), chat com RAG, tradução e extração de dados de imagens. O LLM roda localmente,
+          então os documentos não saem da máquina.
         </p>
-    </div>
-    
-    <hr class="separator"> <div class="experiencia-item">
-        <h4>Analista de dados</h4>
-        <p class="empresa-periodo">
-            Montseguro Corretora &bull; Temporário | Mai de 2025 - Jul de 2025 &bull; 3 meses
+        <p class="stack">FastAPI · React · Qdrant · Elasticsearch · Neo4j · MongoDB · Redis · Ollama</p>
+      </article>
+
+      <article class="projeto">
+        <h3><a href="https://github.com/Tutusvip/astra-kline-diagnostics" target="_blank" rel="noopener">Astra K-Line Diagnostics</a></h3>
+        <p>
+          Engenharia reversa de protocolos automotivos (ISO 9141-2 e KWP2000) a partir de capturas reais,
+          com interface gráfica, linha de comando e um catálogo de peças em PostgreSQL. Une a minha formação
+          em eletrônica com software. Em desenvolvimento.
         </p>
-        <p class="localizacao">
-            Brasília, Distrito Federal, Brasil &bull; Remota
-        </p>
-        
-        <ul class="responsabilidades">
-            <li>Execução de manutenção em painéis de Business Intelligence (Power BI).</li>
-            <li>Desenvolvimento de scripts e soluções de automação para atualização de painéis (garantindo dados sempre atuais).</li>
-        </ul>
-        
-        <p class="tecnologias">
-            <span class="tag-tecnologia">Microsoft Power BI</span>
-            <span class="tag-tecnologia">Visual Studio Code</span>
-        </p>
-    </div>
-    
-</section>
-
-<section id="certificados" class="section-content">
-    <h3>🏅 Certificados e Cursos</h3>
-    
-    <div class="certificados-grid">
-        
-        <div class="certificado-item">
-            <h4>Scrum Fundamentals Certified (SFC™)</h4>
-            <p>Certificação em Fundamentos do Scrum, comprovando o domínio da metodologia ágil para gestão de projetos.</p>
-            <a href="assets/Certificados/CursoSrum.jpg" target="_blank" class="btn-certificado">Ver Certificado</a>
-        </div>
-
-        <div class="certificado-item">
-            <h4>Microsoft Power BI Business Intelligence e Data Science</h4>
-            <p>Conclusão do curso focado em BI, Data Science e ferramentas Microsoft Power BI para análise avançada.</p>
-            <a href="assets/Certificados/CursoPowerBI.jpg" target="_blank" class="btn-certificado">Ver Certificado</a>
-        </div>
-        
-        <div class="certificado-item">
-            <h4>Python para Análise de Dados (PPythn3)</h4>
-            <p>Foco em manipulação de dados, bibliotecas Pandas e NumPy, e visualização introdutória.</p>
-            <a href="assets/Certificados/CursoPPytohn3.jpg" target="_blank" class="btn-certificado">Ver Certificado</a>
-        </div>
-
-        <div class="certificado-item">
-            <h4>Construção de Dashboards com Metabase</h4>
-            <p>Criação e gestão de dashboards interativos para Business Intelligence e visualização de resultados.</p>
-            <a href="assets/Certificados/CursoMetabase.jpg" target="_blank" class="btn-certificado">Ver Certificado</a>
-        </div>
-
-        <div class="certificado-item">
-            <h4>Fundamentos de Docker</h4>
-            <p>Uso de contêineres para padronização de ambientes e garantia de reprodutibilidade de projetos.</p>
-            <a href="assets/Certificados/CursoDocker.jpg" target="_blank" class="btn-certificado">Ver Certificado</a>
-        </div>
-
-        <div class="certificado-item">
-            <h4>Pentaho Data Integration (ETL)</h4>
-            <p>Design e implementação de pipelines de Extração, Transformação e Carga (ETL).</p>
-            <a href="assets/Certificados/CursoPentaho.jpg" target="_blank" class="btn-certificado">Ver Certificado</a>
-        </div>
-        
-    </div>
-</section>
-
-    <section id="contato" class="section-content">
-        <h3>🔗 Contatos e Perfil Online</h3>
-        
-        <div class="contato-grid">
-            
-            <div class="contato-item">
-                <h4>📧 Email</h4>
-                <p>Meu email para contato.</p>
-                <a href="thales.sousa.lima23@gmail.com" class="btn-contato">thales.sousa.lima23@gmail.com</a>
-            </div>
-
-            <div class="contato-item">
-                <h4>💼 LinkedIn</h4>
-                <p>Meu perfil completo e rede profissional.</p>
-                <a href="https://www.linkedin.com/in/thales-sousa-249062234/" target="_blank" class="btn-contato">Ver Perfil</a>
-            </div>
-
-            <div class="contato-item">
-                <h4>💻 GitHub</h4>
-                <p>Acompanhe meus projetos e códigos.</p>
-                <a href="https://github.com/Tutusvip" target="_blank" class="btn-contato">Ver Repositórios</a>
-            </div>
-        </div>
+        <p class="stack">Python · PostgreSQL · pytest · 139 testes</p>
+      </article>
     </section>
-    
 
-    </main>
+    <section aria-labelledby="t-trajetoria">
+      <h2 id="t-trajetoria">Trajetória</h2>
+      <p class="intro">
+        Contada como uma Arquitetura Medallion: do dado bruto ao dado pronto para decisão.
+      </p>
 
-    <footer>
-        <p>&copy; 2025 Thales</p>
-    </footer>
+      <ol class="camadas">
+        <li class="camada refined">
+          <p class="camada-nome">Refined</p>
+          <div class="camada-corpo">
+            <h3>Engenheiro de Dados</h3>
+            <p class="onde">iTalents · autônomo · mai/2026 até hoje</p>
+            <ul>
+              <li>Ingestão em Python de SAP Business One (HANA), Salesforce e APIs de parceiros, com carga incremental e reprocessamento automático.</li>
+              <li>ETL no Pentaho em blocos independentes por área: a falha de uma fonte não interrompe as demais.</li>
+              <li>Arquitetura Medallion em PostgreSQL, com padrão de nomenclatura, dicionário de dados e migração sem impacto nos relatórios.</li>
+              <li>Monitoramento das cargas com alertas no Teams e no Telegram, e reconciliação financeira com o ERP.</li>
+              <li>Painéis de Power BI (Comercial, Financeiro, Logística e Produção), um portal web de indicadores e um agente de IA que responde perguntas sobre os dados.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="camada trusted">
+          <p class="camada-nome">Trusted</p>
+          <div class="camada-corpo">
+            <h3>Analista de Dados e Desenvolvedor (Python e RAG)</h3>
+            <p class="onde">DataLab · consultoria · mar/2025 a mai/2026</p>
+            <ul>
+              <li>Nature Tabacos: sistema RAG para chat com documentos técnicos, agentes de IA para tarefas operacionais e painéis de produção e auditoria, com níveis de acesso.</li>
+              <li>Montseguro: scripts ETL em Python que atualizam os painéis automaticamente, eliminando processos manuais.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="camada raw">
+          <p class="camada-nome">Raw</p>
+          <div class="camada-corpo">
+            <h3>Suporte Técnico N1</h3>
+            <p class="onde">OTentáculo Sistema · mar/2023 a mar/2025</p>
+            <ul>
+              <li>Resolução de incidentes e suporte a usuários. Foi aqui que construí a base de lógica e diagnóstico que me levou para dados.</li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-    <script src="script.js"></script>
+    <section aria-labelledby="t-stack">
+      <h2 id="t-stack">Ferramentas</h2>
+      <dl class="stack-lista">
+        <div><dt>Engenharia de dados</dt><dd>Python, SQL, Pentaho Data Integration, PostgreSQL, Arquitetura Medallion, APIs REST, SAP HANA, Salesforce</dd></div>
+        <div><dt>BI</dt><dd>Power BI (DAX, Power BI Service), Metabase</dd></div>
+        <div><dt>IA generativa</dt><dd>RAG, agentes, engenharia de prompts, MCP, Ollama, Qdrant, sentence-transformers</dd></div>
+        <div><dt>Engenharia de software</dt><dd>FastAPI, React, Docker, Git, pytest</dd></div>
+      </dl>
+    </section>
 
+    <section aria-labelledby="t-formacao">
+      <h2 id="t-formacao">Formação e certificações</h2>
+      <ul class="formacao">
+        <li><strong>Ciência da Computação</strong>, Universidade Católica de Brasília: conclusão prevista para jun/2027</li>
+        <li><strong>Técnico em Eletrônica</strong>, Instituto Federal de Brasília: 2018 a 2022</li>
+      </ul>
+      <ul class="certs">
+        <li>Fundamentos de Engenharia de Dados, Data Science Academy (2026)</li>
+        <li>MLOps for Generative AI, Google Cloud (2026)</li>
+        <li>Gen AI: Beyond the Chatbot, Google Cloud (2026)</li>
+        <li>Introduction to Generative AI, Google Cloud (2026)</li>
+        <li>AI Skills Fest, Microsoft (2026)</li>
+        <li>Python para Análise de Dados e Machine Learning, Data Science Academy (2026)</li>
+        <li><a href="assets/Certificados/CursoPowerBI.jpg" target="_blank" rel="noopener">Power BI para BI e Data Science</a>, Data Science Academy (2025)</li>
+        <li><a href="assets/Certificados/CursoPentaho.jpg" target="_blank" rel="noopener">Pentaho Data Integration</a>, Udemy (2025)</li>
+        <li><a href="assets/Certificados/CursoDocker.jpg" target="_blank" rel="noopener">Docker completo</a>, Udemy (2025)</li>
+        <li><a href="assets/Certificados/CursoPPytohn3.jpg" target="_blank" rel="noopener">Python 3 do básico ao avançado</a>, Udemy (2025)</li>
+        <li><a href="assets/Certificados/CursoSrum.jpg" target="_blank" rel="noopener">Scrum Fundamentals Certified</a>, ScrumStudy (2025)</li>
+        <li><a href="assets/Certificados/CursoMetabase.jpg" target="_blank" rel="noopener">Metabase</a>, Udemy (2024)</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Procurando uma vaga de Engenharia de Dados? <a href="mailto:thales.sousa.lima23@gmail.com">Vamos conversar.</a></p>
+  </footer>
 </body>
 </html>

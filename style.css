@@ -1,362 +1,162 @@
-/*
- * ARQUIVO: style.css
- * FUNÇÃO: Define o estilo, layout e responsividade do currículo.
- */
-
-/* -------------------- 1. RESET E TIPOGRAFIA GERAL -------------------- */
 :root {
-    /* Paleta de Cores */
-    --cor-principal: #3498db; /* Azul profissional para destaque */
-    --cor-secundaria: #2c3e50; /* Azul escuro para textos e cabeçalho */
-    --cor-fundo: #f4f4f4; /* Cinza claro para o fundo */
-    --cor-texto: #333; /* Texto escuro */
-    --cor-borda: #ccc;
-    --cor-suave: #ecf0f1; /* Fundo suave para seções */
+  --fundo: #F5F7FA;
+  --texto: #1C2433;
+  --suave: #5A6577;
+  --linha: #D9DEE6;
+  --azul: #1F5FBF;
+  --raw: #A2682A;
+  --trusted: #8A94A6;
+  --refined: #B8921E;
+  --medida: 68ch;
 }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-    font-family: 'Arial', sans-serif;
-    line-height: 1.6;
-    color: var(--cor-texto);
-    background-color: var(--cor-fundo);
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-variation-settings: "wdth" 100;
 }
 
-a {
-    color: var(--cor-principal);
-    text-decoration: none;
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--texto); color: #fff; padding: .5rem 1rem;
+}
+.skip:focus { left: 1rem; }
+
+a { color: var(--azul); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--azul); outline-offset: 3px; border-radius: 2px; }
+
+.hero, main, footer {
+  max-width: var(--medida);
+  margin: 0 auto;
+  padding: 0 1.5rem;
 }
 
-a:hover {
-    text-decoration: underline;
+/* Hero */
+.hero { padding-top: 4.5rem; padding-bottom: 3.5rem; }
+.hero-id { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.75rem; }
+.foto { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; }
+.local { margin: 0; color: var(--suave); font-size: .95rem; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 9vw, 5rem);
+  line-height: .95;
+  font-weight: 800;
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -.02em;
+}
+.cargo {
+  margin: .5rem 0 1.5rem;
+  font-size: clamp(1.25rem, 3.2vw, 1.6rem);
+  font-weight: 500;
+  font-variation-settings: "wdth" 112;
+  color: var(--suave);
+}
+.resumo { margin: 0 0 2rem; max-width: 60ch; }
+
+.acoes { display: flex; flex-wrap: wrap; gap: .75rem; }
+.botao {
+  display: inline-block;
+  padding: .6rem 1.1rem;
+  border: 1.5px solid var(--texto);
+  border-radius: 6px;
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 600;
+}
+.botao:hover { background: #fff; }
+.botao.principal { background: var(--texto); color: #fff; }
+.botao.principal:hover { background: var(--azul); border-color: var(--azul); }
+
+/* Seções */
+main section { padding: 3rem 0; border-top: 1px solid var(--linha); }
+h2 {
+  margin: 0 0 1.75rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  font-variation-settings: "wdth" 118;
+  letter-spacing: -.01em;
+}
+h3 { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
+.intro { margin: -1rem 0 2rem; color: var(--suave); }
+
+/* Projetos */
+.projeto { margin-bottom: 2.25rem; }
+.projeto:last-child { margin-bottom: 0; }
+.projeto h3 a { color: var(--texto); text-decoration: none; }
+.projeto h3 a:hover { color: var(--azul); text-decoration: underline; }
+.projeto p { margin: 0 0 .75rem; }
+.projeto.destaque {
+  background: #fff;
+  border: 1px solid var(--linha);
+  border-radius: 10px;
+  padding: 1.75rem;
+  margin-bottom: 2.75rem;
+}
+.projeto.destaque h3 { font-size: 1.6rem; font-variation-settings: "wdth" 115; }
+.fatos { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.fatos strong { font-size: 1.35rem; font-variation-settings: "wdth" 120; }
+.stack { color: var(--suave); font-size: .95rem; }
+
+/* Trajetória em camadas */
+.camadas { list-style: none; padding: 0; margin: 0; }
+.camada {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 1.25rem;
+  padding: 1.5rem 0 1.5rem 1.25rem;
+  border-left: 6px solid var(--cor);
+}
+.camada + .camada { margin-top: .5rem; }
+.camada.refined { --cor: var(--refined); }
+.camada.trusted { --cor: var(--trusted); }
+.camada.raw { --cor: var(--raw); }
+.camada-nome {
+  margin: 0;
+  font-weight: 800;
+  font-size: 1.15rem;
+  font-variation-settings: "wdth" 125;
+  color: var(--cor);
+}
+.camada.trusted .camada-nome { color: #6B7588; }
+.camada.refined .camada-nome { color: #8F7012; }
+.onde { margin: 0 0 .75rem; color: var(--suave); font-size: .95rem; }
+.camada-corpo ul { margin: 0; padding-left: 1.1rem; }
+.camada-corpo li + li { margin-top: .35rem; }
+
+/* Ferramentas */
+.stack-lista { margin: 0; }
+.stack-lista div { padding: .9rem 0; border-bottom: 1px solid var(--linha); }
+.stack-lista div:first-child { padding-top: 0; }
+.stack-lista dt { font-weight: 700; }
+.stack-lista dd { margin: .2rem 0 0; color: var(--suave); }
+
+/* Formação */
+.formacao { padding-left: 1.1rem; margin: 0 0 1.75rem; }
+.formacao li + li { margin-top: .4rem; }
+.certs { columns: 2 18rem; column-gap: 2.5rem; padding-left: 1.1rem; margin: 0; color: var(--suave); font-size: .95rem; }
+.certs li { break-inside: avoid; margin-bottom: .45rem; }
+
+footer { padding-top: 2.5rem; padding-bottom: 4rem; border-top: 1px solid var(--linha); }
+footer p { margin: 0; font-size: 1.15rem; font-weight: 600; }
+
+@media (max-width: 560px) {
+  .hero { padding-top: 3rem; }
+  .camada { grid-template-columns: 1fr; gap: .25rem; }
+  .projeto.destaque { padding: 1.25rem; }
 }
 
-h1, h2, h3, h4 {
-    color: var(--cor-secundaria);
-    margin-bottom: 0.5em;
-    font-weight: 600;
-}
-
-ul {
-    list-style: none;
-}
-
-/* -------------------- 2. CABEÇALHO (HEADER) -------------------- */
-#header {
-    background-color: var(--cor-secundaria);
-    color: white;
-    padding: 20px 0;
-    text-align: center;
-    position: sticky;
-    top: 0;
-    z-index: 100; /* Garante que fique acima de outros elementos ao rolar */
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
-
-#header h1 {
-    color: white;
-    margin-top: 10px;
-}
-
-#header h2 {
-    color: var(--cor-principal);
-    font-size: 1.2em;
-    font-weight: 300;
-    margin-bottom: 20px;
-}
-
-.profile-photo {
-    width: 120px;
-    height: 120px;
-    border-radius: 50%; /* Torna a imagem redonda */
-    object-fit: cover;
-    border: 4px solid var(--cor-principal);
-    display: block;
-    margin: 0 auto;
-}
-
-/* -------------------- 3. NAVEGAÇÃO (NAV) -------------------- */
-#header nav ul {
-    display: flex; /* Alinha os links horizontalmente */
-    justify-content: center;
-    gap: 30px;
-}
-
-#header nav ul li a {
-    color: white;
-    font-weight: bold;
-    padding: 5px 10px;
-    border-bottom: 2px solid transparent; /* Efeito de hover */
-    transition: border-bottom 0.3s;
-}
-
-#header nav ul li a:hover {
-    text-decoration: none;
-    border-bottom: 2px solid var(--cor-principal);
-}
-
-/* Botão do menu hamburguer (escondido por padrão) */
-.menu-toggle {
-    display: none;
-    background: none;
-    border: none;
-    color: white;
-    font-size: 2em;
-    cursor: pointer;
-    padding: 10px;
-}
-
-/* -------------------- 4. CONTEÚDO PRINCIPAL (MAIN) -------------------- */
-main {
-    max-width: 1000px;
-    margin: 30px auto;
-    padding: 0 20px;
-}
-
-.section-content {
-    background-color: white;
-    padding: 30px;
-    margin-bottom: 30px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    border-left: 5px solid var(--cor-principal); /* Borda de destaque */
-}
-
-/* Estilo para as listas de habilidades/stacks */
-.section-content ul {
-    list-style: disc; /* Volta a ser lista com bolinhas */
-    padding-left: 25px;
-    margin-top: 15px;
-}
-
-.section-content ul li {
-    margin-bottom: 5px;
-}
-
-/* Estilo para destaque de texto (Stacks e Competências na seção Sobre Mim) */
-.section-content p strong {
-    color: var(--cor-principal);
-}
-
-
-/* -------------------- 5. RODAPÉ (FOOTER) -------------------- */
-footer {
-    text-align: center;
-    padding: 20px;
-    background-color: var(--cor-suave);
-    color: var(--cor-secundaria);
-    border-top: 1px solid var(--cor-borda);
-}
-
-/* -------------------- 6. MEDIA QUERIES (RESPONSIVIDADE) -------------------- */
-
-@media (max-width: 768px) {
-    /* Ajustes Gerais */
-    main {
-        margin: 20px 0;
-        padding: 0 15px;
-    }
-
-    /* Menu Responsivo (Mobile) */
-    .menu-toggle {
-        display: block; /* Mostra o botão do hamburguer em telas pequenas */
-        position: absolute;
-        top: 20px;
-        right: 20px;
-    }
-
-    #header nav ul {
-        /* Configuração inicial do menu móvel (escondido) */
-        flex-direction: column;
-        width: 100%;
-        text-align: center;
-        background-color: var(--cor-secundaria); /* Fundo igual ao header */
-        position: absolute;
-        top: 170px; /* Abaixo do título e foto */
-        left: 0;
-        height: 0; /* Esconde a altura */
-        overflow: hidden; /* Garante que o conteúdo não vaze */
-        transition: height 0.3s ease-in-out;
-    }
-
-    /* O JS adiciona a classe 'active' quando o usuário clica no botão */
-    #header nav ul.active {
-        height: auto; /* A lista de links aparecerá */
-        padding-bottom: 10px;
-    }
-
-    #header nav ul li {
-        margin: 10px 0;
-    }
-    
-    #header nav ul li a {
-        display: block;
-        padding: 10px 0;
-    }
-} 
-
-/* -------------------- 8. ESTILO DA SEÇÃO DE CONTATO -------------------- */
-
-.contato-grid {
-    display: grid;
-    /* Tenta colocar 3 colunas, mas permite que o tamanho delas se ajuste */
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 20px;
-    margin-top: 20px;
-}
-
-.contato-item {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-    border: 1px solid var(--cor-borda);
-    text-align: center;
-}
-
-.contato-item h4 {
-    font-size: 1.2em;
-    margin-bottom: 5px;
-    color: var(--cor-secundaria);
-}
-
-.contato-item p {
-    font-size: 0.9em;
-    margin-bottom: 15px;
-    color: #666;
-}
-
-/* Estilo do botão de Contato (Similar ao Certificado) */
-.btn-contato {
-    display: block; /* Ocupa a largura total do item */
-    padding: 10px 15px;
-    background-color: var(--cor-principal);
-    color: white;
-    border-radius: 5px;
-    font-weight: bold;
-    text-transform: none; /* Não queremos que o email fique em caixa alta */
-    font-size: 0.9em;
-    transition: background-color 0.3s;
-    margin-top: 10px;
-}
-
-.btn-contato:hover {
-    background-color: #2980b9;
-    text-decoration: none;
-}
-
-/* NOVO ESTILO: MELHORANDO O VISUAL DAS LISTAS DE HABILIDADES */
-
-.habilidades-grid {
-    /* Define o grid para que as listas possam ser divididas em colunas se houver espaço */
-    display: flex;
-    flex-wrap: wrap; /* Permite quebrar linha em telas menores */
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.lista-habilidades, .lista-web {
-    width: 100%; /* Por padrão ocupa 100% */
-    list-style: none; /* Remove as bolinhas, usaremos emojis ou ícones */
-    padding-left: 0;
-}
-
-.lista-habilidades li, .lista-web li {
-    background-color: var(--cor-suave);
-    padding: 10px 15px;
-    margin-bottom: 8px;
-    border-radius: 5px;
-    border-left: 3px solid var(--cor-principal);
-    font-size: 0.95em;
-}
-
-/* Em telas maiores, coloca as habilidades lado a lado */
-@media (min-width: 768px) {
-    .lista-habilidades, .lista-web {
-        /* Ajuste se quiser que elas fiquem em duas colunas */
-        column-count: 2; 
-        column-gap: 30px;
-        width: auto;
-    }
-}
-/* -------------------- 9. ESTILO DA SEÇÃO DE EXPERIÊNCIA -------------------- */
-
-.experiencia-item {
-    padding: 15px 0;
-}
-
-.experiencia-item h4 {
-    font-size: 1.4em;
-    color: var(--cor-principal); /* Destaca o cargo */
-    margin-bottom: 5px;
-}
-
-.empresa-periodo {
-    font-size: 1em;
-    font-weight: bold;
-    color: var(--cor-secundaria);
-    margin-bottom: 5px;
-}
-
-.localizacao {
-    font-style: italic;
-    color: #666;
-    font-size: 0.9em;
-    margin-bottom: 15px;
-}
-
-.responsabilidades {
-    list-style: disc !important; /* Força a lista a ter bolinhas para as responsabilidades */
-    padding-left: 25px;
-    margin-top: 10px;
-    margin-bottom: 15px;
-}
-
-.responsabilidades li {
-    margin-bottom: 8px;
-}
-
-/* Estilo para as tags de tecnologia */
-.tecnologias {
-    margin-top: 15px;
-}
-
-.tag-tecnologia {
-    display: inline-block;
-    background-color: var(--cor-suave);
-    color: var(--cor-secundaria);
-    padding: 5px 10px;
-    border-radius: 5px;
-    font-size: 0.85em;
-    font-weight: 600;
-    margin-right: 8px;
-    margin-bottom: 5px;
-    border: 1px solid var(--cor-borda);
-}
-
-.separator {
-    border: 0;
-    border-top: 1px dashed var(--cor-borda);
-    margin: 30px 0;
-}
-/* -------------------- 10. AJUSTE DE ROLAGEM PARA CABEÇALHO FIXO -------------------- */
-
-/* O 'scroll-padding-top' diz ao navegador para deixar este espaço livre
-   acima do elemento de destino (o alvo do link #sobre, #contato, etc.).
-   Ajuste o valor (ex: 180px) se o seu cabeçalho ficar mais alto. */
-html {
-    scroll-padding-top: 180px; /* Compensa a altura do seu cabeçalho fixo */
-    scroll-behavior: smooth; /* Opcional: faz a rolagem ser suave */
-}
-
-/* Em telas menores, onde o cabeçalho é mais compacto */
-@media (max-width: 768px) {
-    html {
-        scroll-padding-top: 150px; /* Reduz o padding para a versão mobile do cabeçalho */
-    }
+@media print {
+  .acoes, .skip { display: none; }
+  body { background: #fff; }
+  main section { break-inside: avoid-page; }
 }
