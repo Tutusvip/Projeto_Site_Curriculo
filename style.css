@@ -4,9 +4,6 @@
   --suave: #5A6577;
   --linha: #D9DEE6;
   --azul: #1F5FBF;
-  --raw: #A2682A;
-  --trusted: #8A94A6;
-  --refined: #B8921E;
   --medida: 68ch;
 }
 
@@ -113,7 +110,6 @@ h2 {
   letter-spacing: -.01em;
 }
 h3 { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; }
-.intro { margin: -1rem 0 2rem; color: var(--suave); }
 
 /* Projetos */
 .projeto { margin-bottom: 2.25rem; }
@@ -133,28 +129,17 @@ h3 { margin: 0 0 .5rem; font-size: 1.25rem; font-weight: 700; line-height: 1.3; 
 .fatos strong { font-size: 1.35rem; font-variation-settings: "wdth" 120; }
 .stack { color: var(--suave); font-size: .95rem; }
 
-/* Trajetória em camadas */
+/* Experiência */
 .camadas { list-style: none; padding: 0; margin: 0; }
 .camada {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
-  gap: 1.25rem;
-  padding: 1.5rem 0 1.5rem 1.25rem;
-  border-left: 6px solid var(--cor);
+  grid-template-columns: 9.5rem 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem 0;
 }
-.camada + .camada { margin-top: .5rem; }
-.camada.refined { --cor: var(--refined); }
-.camada.trusted { --cor: var(--trusted); }
-.camada.raw { --cor: var(--raw); }
-.camada-nome {
-  margin: 0;
-  font-weight: 800;
-  font-size: 1.15rem;
-  font-variation-settings: "wdth" 125;
-  color: var(--cor);
-}
-.camada.trusted .camada-nome { color: #6B7588; }
-.camada.refined .camada-nome { color: #8F7012; }
+.camada + .camada { border-top: 1px solid var(--linha); }
+.camada:first-child { padding-top: 0; }
+.camada-nome { margin: .2rem 0 0; color: var(--suave); font-size: .95rem; font-weight: 600; }
 .onde { margin: 0 0 .75rem; color: var(--suave); font-size: .95rem; }
 .camada-corpo ul { margin: 0; padding-left: 1.1rem; }
 .camada-corpo li + li { margin-top: .35rem; }
