@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E141F">
   <title>NeuralPDF Intelligence: estudo de caso | Thales Sousa</title>
   <meta name="description" content="Estudo de caso do NeuralPDF Intelligence: busca híbrida (Elasticsearch e Qdrant) com reranking, chat com RAG que cita as fontes e LLM local via Ollama.">
   <meta property="og:type" content="article">
@@ -12,11 +13,22 @@
   <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/videos/neuralpdf.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="caso">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="../index.html">Thales Sousa</a>
+      <nav class="topo-nav" aria-label="Principal">
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../index.html#como-trabalho">Como trabalho</a>
+        <a href="../index.html#experiencia">Experiência</a>
+      </nav>
+      <a class="cta" href="mailto:thales.sousa.lima23@gmail.com">Fale comigo</a>
+    </div>
+  </header>
   <div class="caso-pagina">
 
   <nav class="voltar" aria-label="Navegação"><a href="../index.html">← Voltar ao início</a></nav>
@@ -29,7 +41,7 @@
 
   <figure class="video">
     <video controls preload="metadata" playsinline poster="../assets/videos/neuralpdf.jpg"><source src="../assets/videos/neuralpdf.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="../assets/videos/neuralpdf.vtt" default></video>
-    <figcaption>Demonstração narrada, gravada na versão online.</figcaption>
+    <figcaption>O sistema completo rodando de verdade (Docker, 5 bancos e LLM local), com documentos fictícios. Os trechos de espera estão acelerados.</figcaption>
   </figure>
 
   <main id="conteudo">
@@ -69,77 +81,77 @@
           <desc id="nv-desc">O frontend em React chama a API FastAPI. No envio de um PDF, a ingestão divide o texto e indexa em paralelo no Qdrant, Elasticsearch, Neo4j e MongoDB, com Redis como cache. Numa pergunta, o agente roteador faz a busca híbrida em Elasticsearch e Qdrant, reordena com um cross-encoder e gera a resposta com o LLM local no Ollama, citando a fonte. Um painel de observabilidade acompanha a saúde dos 5 bancos.</desc>
           <defs>
             <marker id="nv-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/>
+              <path d="M0,0 L10,5 L0,10 z" fill="#7DB4FF"/>
             </marker>
           </defs>
-          <rect x="190" y="4" width="220" height="52" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/>
-          <text x="300" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1C2433">React (Vite)</text>
-          <line x1="300" y1="56" x2="300" y2="84" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
-          <rect x="110" y="88" width="380" height="60" rx="8" fill="#1C2433"/>
-          <text x="300" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">FastAPI</text>
-          <text x="300" y="137" text-anchor="middle" font-size="14" fill="#fff">API, autenticação JWT</text>
-          <g stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)">
+          <rect x="190" y="4" width="220" height="52" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/>
+          <text x="300" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#E8EDF4">React (Vite)</text>
+          <line x1="300" y1="56" x2="300" y2="84" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <rect x="110" y="88" width="380" height="60" rx="8" fill="#1F2A3B" stroke="#F5B84B" stroke-width="1.5"/>
+          <text x="300" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#E8EDF4">FastAPI</text>
+          <text x="300" y="137" text-anchor="middle" font-size="14" fill="#E8EDF4">API, autenticação JWT</text>
+          <g stroke="#7DB4FF" stroke-width="2" marker-end="url(#nv-seta)">
             <line x1="142" y1="148" x2="142" y2="196"/>
             <line x1="458" y1="148" x2="458" y2="196"/>
           </g>
-          <g font-size="13" fill="#5A6577">
+          <g font-size="13" fill="#A3AEBF">
             <text x="152" y="178">envio de PDF</text>
             <text x="448" y="178" text-anchor="end">pergunta</text>
           </g>
 
           <!-- coluna da ingestão -->
-          <rect x="4" y="200" width="276" height="64" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/>
-          <text x="142" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#1C2433">Ingestão</text>
-          <text x="142" y="250" text-anchor="middle" font-size="14" fill="#5A6577">loader → chunker</text>
-          <line x1="142" y1="264" x2="142" y2="292" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
-          <text x="152" y="284" font-size="13" fill="#5A6577">indexa em paralelo</text>
-          <g fill="#fff" stroke="#D9DEE6" stroke-width="1.5">
+          <rect x="4" y="200" width="276" height="64" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/>
+          <text x="142" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">Ingestão</text>
+          <text x="142" y="250" text-anchor="middle" font-size="14" fill="#A3AEBF">loader → chunker</text>
+          <line x1="142" y1="264" x2="142" y2="292" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <text x="152" y="284" font-size="13" fill="#A3AEBF">indexa em paralelo</text>
+          <g fill="#161F2D" stroke="#3A475C" stroke-width="1.5">
             <rect x="4" y="296" width="133" height="60" rx="8"/>
             <rect x="147" y="296" width="133" height="60" rx="8"/>
             <rect x="4" y="366" width="133" height="60" rx="8"/>
             <rect x="147" y="366" width="133" height="60" rx="8"/>
             <rect x="4" y="436" width="276" height="56" rx="8"/>
           </g>
-          <g text-anchor="middle" fill="#1C2433">
+          <g text-anchor="middle" fill="#E8EDF4">
             <text x="70" y="322" font-size="16" font-weight="700">Qdrant</text>
-            <text x="70" y="342" font-size="13" fill="#5A6577">vetores</text>
+            <text x="70" y="342" font-size="13" fill="#A3AEBF">vetores</text>
             <text x="213" y="322" font-size="16" font-weight="700">Elasticsearch</text>
-            <text x="213" y="342" font-size="13" fill="#5A6577">texto</text>
+            <text x="213" y="342" font-size="13" fill="#A3AEBF">texto</text>
             <text x="70" y="392" font-size="16" font-weight="700">Neo4j</text>
-            <text x="70" y="412" font-size="13" fill="#5A6577">grafo</text>
+            <text x="70" y="412" font-size="13" fill="#A3AEBF">grafo</text>
             <text x="213" y="392" font-size="16" font-weight="700">MongoDB</text>
-            <text x="213" y="412" font-size="13" fill="#5A6577">metadados</text>
-            <text x="142" y="470" font-size="16" font-weight="700">Redis <tspan font-weight="400" font-size="13" fill="#5A6577">cache</tspan></text>
+            <text x="213" y="412" font-size="13" fill="#A3AEBF">metadados</text>
+            <text x="142" y="470" font-size="16" font-weight="700">Redis <tspan font-weight="400" font-size="13" fill="#A3AEBF">cache</tspan></text>
           </g>
 
           <!-- coluna da pergunta -->
-          <rect x="320" y="200" width="276" height="64" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/>
-          <text x="458" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#1C2433">Agente roteador</text>
-          <text x="458" y="250" text-anchor="middle" font-size="14" fill="#5A6577">o LLM escolhe a ferramenta</text>
-          <line x1="458" y1="264" x2="458" y2="292" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
-          <g fill="#fff" stroke="#D9DEE6" stroke-width="1.5">
+          <rect x="320" y="200" width="276" height="64" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/>
+          <text x="458" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">Agente roteador</text>
+          <text x="458" y="250" text-anchor="middle" font-size="14" fill="#A3AEBF">o LLM escolhe a ferramenta</text>
+          <line x1="458" y1="264" x2="458" y2="292" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <g fill="#161F2D" stroke="#3A475C" stroke-width="1.5">
             <rect x="320" y="296" width="276" height="60" rx="8"/>
             <rect x="320" y="386" width="276" height="60" rx="8"/>
           </g>
-          <g text-anchor="middle" fill="#1C2433">
+          <g text-anchor="middle" fill="#E8EDF4">
             <text x="458" y="322" font-size="16" font-weight="700">Busca híbrida</text>
-            <text x="458" y="342" font-size="13" fill="#5A6577">Elasticsearch + Qdrant</text>
+            <text x="458" y="342" font-size="13" fill="#A3AEBF">Elasticsearch + Qdrant</text>
             <text x="458" y="412" font-size="16" font-weight="700">Reranking</text>
-            <text x="458" y="432" font-size="13" fill="#5A6577">cross-encoder</text>
+            <text x="458" y="432" font-size="13" fill="#A3AEBF">cross-encoder</text>
           </g>
-          <line x1="280" y1="326" x2="316" y2="326" stroke="#1F5FBF" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#nv-seta)"/>
-          <line x1="458" y1="356" x2="458" y2="382" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
-          <line x1="458" y1="446" x2="458" y2="472" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
-          <rect x="320" y="476" width="276" height="64" rx="8" fill="#1F5FBF"/>
-          <text x="458" y="503" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Ollama, LLM local</text>
-          <text x="458" y="526" text-anchor="middle" font-size="14" fill="#fff">resposta citando a fonte</text>
+          <line x1="280" y1="326" x2="316" y2="326" stroke="#7DB4FF" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#nv-seta)"/>
+          <line x1="458" y1="356" x2="458" y2="382" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <line x1="458" y1="446" x2="458" y2="472" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <rect x="320" y="476" width="276" height="64" rx="8" fill="#18263B" stroke="#7DB4FF" stroke-width="1.5"/>
+          <text x="458" y="503" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">Ollama, LLM local</text>
+          <text x="458" y="526" text-anchor="middle" font-size="14" fill="#E8EDF4">resposta citando a fonte</text>
 
           <!-- observabilidade -->
-          <rect x="4" y="564" width="592" height="64" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5" stroke-dasharray="6 4"/>
-          <text x="300" y="591" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Observabilidade</text>
-          <text x="300" y="613" text-anchor="middle" font-size="14" fill="#5A6577">saúde dos 5 bancos, latência e erros · Prometheus</text>
+          <rect x="4" y="564" width="592" height="64" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="300" y="591" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">Observabilidade</text>
+          <text x="300" y="613" text-anchor="middle" font-size="14" fill="#A3AEBF">saúde dos 5 bancos, latência e erros · Prometheus</text>
         </svg>
-        <svg class="estreita" viewBox="0 0 340 558" role="img" aria-labelledby="nvm-titulo nvm-desc"><title id="nvm-titulo">Arquitetura do NeuralPDF Intelligence</title><desc id="nvm-desc">O frontend em React chama a API FastAPI. No envio de um PDF, a ingestão indexa em paralelo no Qdrant, Elasticsearch, Neo4j e MongoDB, com Redis como cache. Numa pergunta, o agente roteador faz a busca híbrida, reordena com um cross-encoder e responde com o LLM local no Ollama, citando a fonte. Um painel acompanha a saúde dos 5 bancos.</desc><defs><marker id="nvm-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker></defs><rect x="90" y="4" width="160" height="42" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="31.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">React (Vite)</text><line x1="170" y1="46" x2="170" y2="70" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="30" y="74" width="280" height="54" rx="8" fill="#1C2433" stroke="none" stroke-width="1.5"/><text x="170.0" y="98.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">FastAPI</text><text x="170.0" y="119.0" text-anchor="middle" font-size="13" fill="#fff">API, autenticação JWT</text><line x1="85" y1="128" x2="85" y2="168" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><line x1="255" y1="128" x2="255" y2="168" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><text x="93" y="154" font-size="12" fill="#5A6577">envio de PDF</text><text x="247" y="154" font-size="12" fill="#5A6577" text-anchor="end">pergunta</text><rect x="4" y="172" width="162" height="56" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/><text x="85.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Ingestão</text><text x="85.0" y="218.0" text-anchor="middle" font-size="13" fill="#5A6577">loader → chunker</text><line x1="85" y1="228" x2="85" y2="250" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="4" y="254" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="277.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Qdrant <tspan font-weight="400" font-size="13" fill="#5A6577">vetores</tspan></text><rect x="4" y="296" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="319.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Elasticsearch <tspan font-weight="400" font-size="13" fill="#5A6577">texto</tspan></text><rect x="4" y="338" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="361.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Neo4j <tspan font-weight="400" font-size="13" fill="#5A6577">grafo</tspan></text><rect x="4" y="380" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="403.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">MongoDB <tspan font-weight="400" font-size="13" fill="#5A6577">metadados</tspan></text><rect x="4" y="422" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="445.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Redis <tspan font-weight="400" font-size="13" fill="#5A6577">cache</tspan></text><rect x="174" y="172" width="162" height="56" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/><text x="255.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Agente roteador</text><text x="255.0" y="218.0" text-anchor="middle" font-size="13" fill="#5A6577">escolhe a ferramenta</text><line x1="255" y1="228" x2="255" y2="250" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="254" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="255.0" y="279.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Busca híbrida</text><text x="255.0" y="300.0" text-anchor="middle" font-size="13" fill="#5A6577">Elasticsearch + Qdrant</text><line x1="255" y1="310" x2="255" y2="332" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="336" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="255.0" y="361.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Reranking</text><text x="255.0" y="382.0" text-anchor="middle" font-size="13" fill="#5A6577">cross-encoder</text><line x1="255" y1="392" x2="255" y2="414" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="418" width="162" height="60" rx="8" fill="#1F5FBF" stroke="none" stroke-width="1.5"/><text x="255.0" y="445.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Ollama, LLM local</text><text x="255.0" y="466.0" text-anchor="middle" font-size="13" fill="#fff">cita a fonte</text><rect x="4" y="498" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5" stroke-dasharray="6 4"/><text x="170.0" y="523.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Observabilidade</text><text x="170.0" y="544.0" text-anchor="middle" font-size="13" fill="#5A6577">saúde dos 5 bancos · Prometheus</text></svg>
+        <svg class="estreita" viewBox="0 0 340 558" role="img" aria-labelledby="nvm-titulo nvm-desc"><title id="nvm-titulo">Arquitetura do NeuralPDF Intelligence</title><desc id="nvm-desc">O frontend em React chama a API FastAPI. No envio de um PDF, a ingestão indexa em paralelo no Qdrant, Elasticsearch, Neo4j e MongoDB, com Redis como cache. Numa pergunta, o agente roteador faz a busca híbrida, reordena com um cross-encoder e responde com o LLM local no Ollama, citando a fonte. Um painel acompanha a saúde dos 5 bancos.</desc><defs><marker id="nvm-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7DB4FF"/></marker></defs><rect x="90" y="4" width="160" height="42" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="170.0" y="31.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">React (Vite)</text><line x1="170" y1="46" x2="170" y2="70" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="30" y="74" width="280" height="54" rx="8" fill="#1F2A3B" stroke="#F5B84B" stroke-width="1.5"/><text x="170.0" y="98.0" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">FastAPI</text><text x="170.0" y="119.0" text-anchor="middle" font-size="13" fill="#E8EDF4">API, autenticação JWT</text><line x1="85" y1="128" x2="85" y2="168" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><line x1="255" y1="128" x2="255" y2="168" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><text x="93" y="154" font-size="12" fill="#A3AEBF">envio de PDF</text><text x="247" y="154" font-size="12" fill="#A3AEBF" text-anchor="end">pergunta</text><rect x="4" y="172" width="162" height="56" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/><text x="85.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Ingestão</text><text x="85.0" y="218.0" text-anchor="middle" font-size="13" fill="#A3AEBF">loader → chunker</text><line x1="85" y1="228" x2="85" y2="250" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="4" y="254" width="162" height="36" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="277.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E8EDF4">Qdrant <tspan font-weight="400" font-size="13" fill="#A3AEBF">vetores</tspan></text><rect x="4" y="296" width="162" height="36" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="319.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E8EDF4">Elasticsearch <tspan font-weight="400" font-size="13" fill="#A3AEBF">texto</tspan></text><rect x="4" y="338" width="162" height="36" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="361.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E8EDF4">Neo4j <tspan font-weight="400" font-size="13" fill="#A3AEBF">grafo</tspan></text><rect x="4" y="380" width="162" height="36" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="403.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E8EDF4">MongoDB <tspan font-weight="400" font-size="13" fill="#A3AEBF">metadados</tspan></text><rect x="4" y="422" width="162" height="36" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="445.0" text-anchor="middle" font-size="14" font-weight="700" fill="#E8EDF4">Redis <tspan font-weight="400" font-size="13" fill="#A3AEBF">cache</tspan></text><rect x="174" y="172" width="162" height="56" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/><text x="255.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Agente roteador</text><text x="255.0" y="218.0" text-anchor="middle" font-size="13" fill="#A3AEBF">escolhe a ferramenta</text><line x1="255" y1="228" x2="255" y2="250" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="254" width="162" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="255.0" y="279.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Busca híbrida</text><text x="255.0" y="300.0" text-anchor="middle" font-size="13" fill="#A3AEBF">Elasticsearch + Qdrant</text><line x1="255" y1="310" x2="255" y2="332" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="336" width="162" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="255.0" y="361.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Reranking</text><text x="255.0" y="382.0" text-anchor="middle" font-size="13" fill="#A3AEBF">cross-encoder</text><line x1="255" y1="392" x2="255" y2="414" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="418" width="162" height="60" rx="8" fill="#18263B" stroke="#7DB4FF" stroke-width="1.5"/><text x="255.0" y="445.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Ollama, LLM local</text><text x="255.0" y="466.0" text-anchor="middle" font-size="13" fill="#E8EDF4">cita a fonte</text><rect x="4" y="498" width="332" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5" stroke-dasharray="6 4"/><text x="170.0" y="523.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Observabilidade</text><text x="170.0" y="544.0" text-anchor="middle" font-size="13" fill="#A3AEBF">saúde dos 5 bancos · Prometheus</text></svg>
         <figcaption>À esquerda, o caminho de um PDF enviado; à direita, o de uma pergunta. Tudo roda na própria máquina com Docker Compose.</figcaption>
       </figure>
     </section>

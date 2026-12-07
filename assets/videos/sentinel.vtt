@@ -1,22 +1,22 @@
 WEBVTT
 
-00:00:00.600 --> 00:00:10.712
-DataOps Sentinel: um auditor de governança que eu construí para o PostgreSQL e para o ETL que alimenta o banco.
+00:00:00.600 --> 00:00:08.712
+DataOps Sentinel. Um auditor de governança que eu construí para o PostgreSQL e para o ETL que alimenta o banco.
 
-00:00:11.519 --> 00:00:30.373
-Para esta demonstração, criei um banco fictício de uma loja, com as camadas raw, trusted e refined, e coloquei alguns problemas de propósito. Com um único comando, o Sentinel audita o banco inteiro, só lendo.
+00:00:09.513 --> 00:00:22.689
+Para a demonstração, criei o banco fictício de uma loja, com as camadas raw, trusted e refined, e alguns problemas de propósito. Um comando audita o banco inteiro, só lendo, sem alterar nada.
 
-00:00:31.184 --> 00:00:50.047
-Ele encontrou trinta e cinco problemas, organizados por severidade. Por exemplo: uma view da camada refined lendo direto da camada raw, valor em dinheiro guardado como ponto flutuante, e tabelas sem chave primária.
+00:00:23.499 --> 00:00:39.771
+O resultado também sai num relatório. Cada achado tem a severidade, a regra, o objeto afetado e o SQL de correção sugerido. Aqui aparecem permissão aberta para todos, dinheiro guardado como ponto flutuante e tabela sem chave primária.
 
-00:00:50.852 --> 00:01:03.652
-Cada achado vai para um relatório, com o SQL de correção sugerido. Mas o Sentinel nunca aplica nada no banco: quem decide é a equipe.
+00:00:40.578 --> 00:00:54.258
+E o Sentinel também é um servidor MCP. Aqui, um agente de inteligência artificial conectado ao banco roda a auditoria sozinho e explica os problemas mais graves em português. Esta é uma sessão real.
 
-00:01:04.452 --> 00:01:16.099
-Ele também revisa uma consulta antes de ela rodar. Um DELETE sem WHERE, que apagaria a tabela inteira, é marcado como crítico.
+00:00:55.064 --> 00:01:00.704
+Ele nunca aplica nada no banco: sugere a correção, e quem decide é a equipe.
 
-00:01:16.906 --> 00:01:35.590
-O mesmo motor funciona como servidor MCP, para agentes de inteligência artificial, e como linha de comando, para pessoas e para o CI. São sessenta e sete regras e mais de setecentos testes automatizados.
+00:01:01.509 --> 00:01:11.637
+São sessenta e sete regras, mais de setecentos testes automatizados, e o mesmo motor serve a linha de comando, o CI e os agentes de IA.
 
-00:01:36.402 --> 00:01:43.087
+00:01:12.442 --> 00:01:17.530
 O código está aberto no meu GitHub. Obrigado por assistir.

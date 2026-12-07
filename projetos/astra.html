@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E141F">
   <title>Astra K-Line Diagnostics: estudo de caso | Thales Sousa</title>
   <meta name="description" content="Estudo de caso do Astra K-Line Diagnostics: engenharia reversa dos protocolos ISO 9141-2 e KWP2000 a partir de capturas reais, com GUI, CLI, transporte simulado e 139 testes.">
   <meta property="og:type" content="article">
@@ -12,11 +13,22 @@
   <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/videos/astra.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../style.css">
 </head>
 <body class="caso">
   <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="../index.html">Thales Sousa</a>
+      <nav class="topo-nav" aria-label="Principal">
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../index.html#como-trabalho">Como trabalho</a>
+        <a href="../index.html#experiencia">Experiência</a>
+      </nav>
+      <a class="cta" href="mailto:thales.sousa.lima23@gmail.com">Fale comigo</a>
+    </div>
+  </header>
   <div class="caso-pagina">
 
   <nav class="voltar" aria-label="Navegação"><a href="../index.html">← Voltar ao início</a></nav>
@@ -66,52 +78,52 @@
           <desc id="as-desc">Camadas de cima para baixo: interfaces (GUI e CLI), serviços de diagnóstico, protocolo, framing e a interface de transporte. Abaixo dela há duas implementações: o cabo K-Line real e a ECU simulada usada nos testes. Cada camada só conhece a camada de baixo.</desc>
           <defs>
             <marker id="as-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-              <path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/>
+              <path d="M0,0 L10,5 L0,10 z" fill="#7DB4FF"/>
             </marker>
           </defs>
-          <g fill="#fff" stroke="#D9DEE6" stroke-width="1.5">
+          <g fill="#161F2D" stroke="#3A475C" stroke-width="1.5">
             <rect x="4" y="4" width="290" height="64" rx="8"/>
             <rect x="306" y="4" width="290" height="64" rx="8"/>
             <rect x="4" y="96" width="592" height="64" rx="8"/>
             <rect x="4" y="188" width="592" height="64" rx="8"/>
             <rect x="4" y="280" width="592" height="64" rx="8"/>
           </g>
-          <g text-anchor="middle" fill="#1C2433">
+          <g text-anchor="middle" fill="#E8EDF4">
             <text x="149" y="31" font-size="17" font-weight="700">Interface gráfica</text>
-            <text x="149" y="53" font-size="14" fill="#5A6577">CustomTkinter, com sniffer</text>
+            <text x="149" y="53" font-size="14" fill="#A3AEBF">CustomTkinter, com sniffer</text>
             <text x="451" y="31" font-size="17" font-weight="700">CLI</text>
-            <text x="451" y="53" font-size="14" fill="#5A6577">texto, também no .exe</text>
+            <text x="451" y="53" font-size="14" fill="#A3AEBF">texto, também no .exe</text>
             <text x="300" y="123" font-size="17" font-weight="700">Serviços de diagnóstico</text>
-            <text x="300" y="145" font-size="14" fill="#5A6577">ler e limpar DTCs, Security Access, pareamento</text>
+            <text x="300" y="145" font-size="14" fill="#A3AEBF">ler e limpar DTCs, Security Access, pareamento</text>
             <text x="300" y="215" font-size="17" font-weight="700">Protocolo</text>
-            <text x="300" y="237" font-size="14" fill="#5A6577">5-baud init, Fast Init, eco, retry e keep-alive</text>
+            <text x="300" y="237" font-size="14" fill="#A3AEBF">5-baud init, Fast Init, eco, retry e keep-alive</text>
             <text x="300" y="307" font-size="17" font-weight="700">Framing</text>
-            <text x="300" y="329" font-size="14" fill="#5A6577">quadros KW82 e KWP2000, checksum, DTCs</text>
+            <text x="300" y="329" font-size="14" fill="#A3AEBF">quadros KW82 e KWP2000, checksum, DTCs</text>
           </g>
-          <g stroke="#1F5FBF" stroke-width="2" marker-end="url(#as-seta)">
+          <g stroke="#7DB4FF" stroke-width="2" marker-end="url(#as-seta)">
             <line x1="149" y1="68" x2="149" y2="92"/>
             <line x1="451" y1="68" x2="451" y2="92"/>
             <line x1="300" y1="160" x2="300" y2="184"/>
             <line x1="300" y1="252" x2="300" y2="276"/>
             <line x1="300" y1="344" x2="300" y2="368"/>
           </g>
-          <rect x="4" y="372" width="592" height="64" rx="8" fill="#1C2433"/>
-          <text x="300" y="399" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ITransport</text>
-          <text x="300" y="421" text-anchor="middle" font-size="14" fill="#fff">nenhuma camada acima sabe com quem está falando</text>
-          <g stroke="#1F5FBF" stroke-width="2" marker-end="url(#as-seta)">
+          <rect x="4" y="372" width="592" height="64" rx="8" fill="#1F2A3B" stroke="#F5B84B" stroke-width="1.5"/>
+          <text x="300" y="399" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">ITransport</text>
+          <text x="300" y="421" text-anchor="middle" font-size="14" fill="#E8EDF4">nenhuma camada acima sabe com quem está falando</text>
+          <g stroke="#7DB4FF" stroke-width="2" marker-end="url(#as-seta)">
             <line x1="149" y1="436" x2="149" y2="484"/>
             <line x1="451" y1="436" x2="451" y2="484"/>
           </g>
-          <rect x="4" y="488" width="290" height="68" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/>
-          <rect x="306" y="488" width="290" height="68" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="2"/>
-          <g text-anchor="middle" fill="#1C2433">
+          <rect x="4" y="488" width="290" height="68" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/>
+          <rect x="306" y="488" width="290" height="68" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="2"/>
+          <g text-anchor="middle" fill="#E8EDF4">
             <text x="149" y="517" font-size="17" font-weight="700">Cabo K-Line real</text>
-            <text x="149" y="539" font-size="14" fill="#5A6577">pyserial, cabo KKL 409.1</text>
+            <text x="149" y="539" font-size="14" fill="#A3AEBF">pyserial, cabo KKL 409.1</text>
             <text x="451" y="517" font-size="17" font-weight="700">ECU simulada</text>
-            <text x="451" y="539" font-size="14" fill="#5A6577">testes sem hardware</text>
+            <text x="451" y="539" font-size="14" fill="#A3AEBF">testes sem hardware</text>
           </g>
         </svg>
-        <svg class="estreita" viewBox="0 0 340 474" role="img" aria-labelledby="asm-titulo asm-desc"><title id="asm-titulo">Arquitetura em camadas do Astra K-Line Diagnostics</title><desc id="asm-desc">Camadas de cima para baixo: interfaces (GUI e CLI), serviços de diagnóstico, protocolo, framing e a interface de transporte, com duas implementações: o cabo K-Line real e a ECU simulada usada nos testes.</desc><defs><marker id="asm-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker></defs><rect x="4" y="4" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="29.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Interface gráfica</text><text x="85.0" y="50.0" text-anchor="middle" font-size="13" fill="#5A6577">com sniffer</text><rect x="174" y="4" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="255.0" y="29.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">CLI</text><text x="255.0" y="50.0" text-anchor="middle" font-size="13" fill="#5A6577">também no .exe</text><line x1="85" y1="60" x2="85" y2="82" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><line x1="255" y1="60" x2="255" y2="82" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="86" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="111.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Serviços de diagnóstico</text><text x="170.0" y="132.0" text-anchor="middle" font-size="13" fill="#5A6577">DTCs, Security Access, pareamento</text><line x1="170" y1="142" x2="170" y2="164" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="168" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="193.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Protocolo</text><text x="170.0" y="214.0" text-anchor="middle" font-size="13" fill="#5A6577">5-baud, Fast Init, eco, retry, keep-alive</text><line x1="170" y1="224" x2="170" y2="246" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="250" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="275.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Framing</text><text x="170.0" y="296.0" text-anchor="middle" font-size="13" fill="#5A6577">KW82, KWP2000, checksum, DTCs</text><line x1="170" y1="306" x2="170" y2="328" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="332" width="332" height="56" rx="8" fill="#1C2433" stroke="none" stroke-width="1.5"/><text x="170.0" y="357.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">ITransport</text><text x="170.0" y="378.0" text-anchor="middle" font-size="13" fill="#fff">as camadas de cima não sabem com quem falam</text><line x1="85" y1="388" x2="85" y2="410" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><line x1="255" y1="388" x2="255" y2="410" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="414" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="439.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Cabo K-Line real</text><text x="85.0" y="460.0" text-anchor="middle" font-size="13" fill="#5A6577">pyserial, KKL 409.1</text><rect x="174" y="414" width="162" height="56" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/><text x="255.0" y="439.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">ECU simulada</text><text x="255.0" y="460.0" text-anchor="middle" font-size="13" fill="#5A6577">testes sem hardware</text></svg>
+        <svg class="estreita" viewBox="0 0 340 474" role="img" aria-labelledby="asm-titulo asm-desc"><title id="asm-titulo">Arquitetura em camadas do Astra K-Line Diagnostics</title><desc id="asm-desc">Camadas de cima para baixo: interfaces (GUI e CLI), serviços de diagnóstico, protocolo, framing e a interface de transporte, com duas implementações: o cabo K-Line real e a ECU simulada usada nos testes.</desc><defs><marker id="asm-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7DB4FF"/></marker></defs><rect x="4" y="4" width="162" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="29.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Interface gráfica</text><text x="85.0" y="50.0" text-anchor="middle" font-size="13" fill="#A3AEBF">com sniffer</text><rect x="174" y="4" width="162" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="255.0" y="29.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">CLI</text><text x="255.0" y="50.0" text-anchor="middle" font-size="13" fill="#A3AEBF">também no .exe</text><line x1="85" y1="60" x2="85" y2="82" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><line x1="255" y1="60" x2="255" y2="82" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="86" width="332" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="170.0" y="111.0" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">Serviços de diagnóstico</text><text x="170.0" y="132.0" text-anchor="middle" font-size="13" fill="#A3AEBF">DTCs, Security Access, pareamento</text><line x1="170" y1="142" x2="170" y2="164" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="168" width="332" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="170.0" y="193.0" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">Protocolo</text><text x="170.0" y="214.0" text-anchor="middle" font-size="13" fill="#A3AEBF">5-baud, Fast Init, eco, retry, keep-alive</text><line x1="170" y1="224" x2="170" y2="246" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="250" width="332" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="170.0" y="275.0" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">Framing</text><text x="170.0" y="296.0" text-anchor="middle" font-size="13" fill="#A3AEBF">KW82, KWP2000, checksum, DTCs</text><line x1="170" y1="306" x2="170" y2="328" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="332" width="332" height="56" rx="8" fill="#1F2A3B" stroke="#F5B84B" stroke-width="1.5"/><text x="170.0" y="357.0" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">ITransport</text><text x="170.0" y="378.0" text-anchor="middle" font-size="13" fill="#E8EDF4">as camadas de cima não sabem com quem falam</text><line x1="85" y1="388" x2="85" y2="410" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><line x1="255" y1="388" x2="255" y2="410" stroke="#7DB4FF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="414" width="162" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85.0" y="439.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Cabo K-Line real</text><text x="85.0" y="460.0" text-anchor="middle" font-size="13" fill="#A3AEBF">pyserial, KKL 409.1</text><rect x="174" y="414" width="162" height="56" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/><text x="255.0" y="439.0" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">ECU simulada</text><text x="255.0" y="460.0" text-anchor="middle" font-size="13" fill="#A3AEBF">testes sem hardware</text></svg>
         <figcaption>Cada camada só conhece a de baixo. O catálogo de peças em PostgreSQL fica à parte, num módulo próprio.</figcaption>
       </figure>
     </section>
