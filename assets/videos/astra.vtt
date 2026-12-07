@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:09.565
+Astra K-Line Diagnostics: um projeto pessoal que une a minha formação em eletrônica com software.
+
+00:00:10.377 --> 00:00:31.449
+Fiz capturas reais da linha de diagnóstico do meu próprio carro e, a partir delas, a engenharia reversa dos protocolos ISO 9141-2 e KWP2000. Aqui, a interface gráfica roda em modo simulado: sem carro e sem cabo.
+
+00:00:32.262 --> 00:00:42.112
+Ao conectar, o sniffer mostra cada byte trocado com a central eletrônica: o que foi enviado, e o que voltou.
+
+00:00:42.914 --> 00:00:50.090
+A leitura dos códigos de falha traz o código, o status e a descrição de cada um.
+
+00:00:50.895 --> 00:01:03.773
+O pareamento de chave passa pelo Security Access, com semente e chave calculada. E a varredura consulta todos os módulos do carro de uma vez.
+
+00:01:04.576 --> 00:01:18.389
+A mesma lógica funciona pela linha de comando. E um transporte simulado permite testar tudo sem hardware: são cento e trinta e nove testes automatizados.
+
+00:01:19.194 --> 00:01:28.143
+O projeto está em desenvolvimento, e o código está no meu GitHub. Obrigado por assistir.

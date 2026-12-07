@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NeuralPDF Intelligence: estudo de caso | Thales Sousa</title>
+  <meta name="description" content="Estudo de caso do NeuralPDF Intelligence: busca híbrida (Elasticsearch e Qdrant) com reranking, chat com RAG que cita as fontes e LLM local via Ollama.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NeuralPDF Intelligence: estudo de caso | Thales Sousa">
+  <meta property="og:description" content="Busca híbrida com reranking, chat com RAG que cita as fontes e LLM local: os documentos não saem da máquina.">
+  <meta property="og:url" content="https://tutusvip.github.io/Projeto_Site_Curriculo/projetos/neuralpdf.html">
+  <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/videos/neuralpdf.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="caso">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="caso-pagina">
+
+  <nav class="voltar" aria-label="Navegação"><a href="../index.html">← Voltar ao início</a></nav>
+
+  <header class="caso-topo">
+    <h1>NeuralPDF Intelligence</h1>
+    <p class="caso-lead">Encontrar a resposta certa em vários PDFs e conversar com eles sem que os documentos saiam da máquina.</p>
+    <p class="links"><a href="https://tutusvip.github.io/neuralpdf-intelligence/" target="_blank" rel="noopener">Abrir a demonstração</a><a href="https://github.com/Tutusvip/neuralpdf-intelligence" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+  </header>
+
+  <figure class="video">
+    <video controls preload="metadata" playsinline poster="../assets/videos/neuralpdf.jpg"><source src="../assets/videos/neuralpdf.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="../assets/videos/neuralpdf.vtt" default></video>
+    <figcaption>Demonstração narrada, gravada na versão online.</figcaption>
+  </figure>
+
+  <main id="conteudo">
+
+    <section aria-labelledby="t-problema">
+      <h2 id="t-problema">O problema</h2>
+      <p>
+        Busca só por palavra-chave perde perguntas feitas com outras palavras; busca só semântica pode
+        perder o termo exato que o usuário digitou. E mandar documentos para um LLM na nuvem nem sempre é
+        aceitável.
+      </p>
+      <p>
+        Eu queria uma plataforma em que dá para enviar PDFs, buscar neles dos dois jeitos, conversar com uma IA
+        que mostra de onde tirou a resposta e acompanhar a saúde de todo o pipeline, com o LLM rodando
+        localmente.
+      </p>
+    </section>
+
+    <section aria-labelledby="t-construi">
+      <h2 id="t-construi">O que construí</h2>
+      <ul>
+        <li><strong>Ingestão de PDFs:</strong> extração de texto, divisão em trechos (chunking) e indexação em paralelo em vários bancos.</li>
+        <li><strong>Busca híbrida:</strong> Elasticsearch para texto completo, Qdrant para vetores (embeddings <code>all-MiniLM-L6-v2</code>) e reranking com cross-encoder.</li>
+        <li><strong>Chat com RAG e agente roteador:</strong> o LLM decide qual ferramenta usar em cada pergunta (busca nos documentos, estado do sistema ou extração), e a resposta traz o contexto recuperado.</li>
+        <li><strong>Grafo de documentos</strong> no Neo4j, <strong>tradução</strong> e <strong>extração de dados de imagens</strong> com saída validada por schema (<code>instructor</code> + Pydantic).</li>
+        <li><strong>Observabilidade:</strong> painel em tempo real com a saúde dos 5 bancos, a latência do pipeline e os erros, com métricas no Prometheus.</li>
+        <li><strong>Segurança:</strong> autenticação JWT com verificação de e-mail, limite de tentativas no login e no cadastro, e cada usuário só vê os próprios documentos.</li>
+        <li><strong>Demonstração online</strong> que roda só no navegador, com documentos fictícios, para mostrar a interface sem servidor.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-arquitetura">
+      <h2 id="t-arquitetura">Arquitetura</h2>
+      <figure class="diagrama">
+        <svg class="larga" viewBox="0 0 600 632" role="img" aria-labelledby="nv-titulo nv-desc">
+          <title id="nv-titulo">Arquitetura do NeuralPDF Intelligence</title>
+          <desc id="nv-desc">O frontend em React chama a API FastAPI. No envio de um PDF, a ingestão divide o texto e indexa em paralelo no Qdrant, Elasticsearch, Neo4j e MongoDB, com Redis como cache. Numa pergunta, o agente roteador faz a busca híbrida em Elasticsearch e Qdrant, reordena com um cross-encoder e gera a resposta com o LLM local no Ollama, citando a fonte. Um painel de observabilidade acompanha a saúde dos 5 bancos.</desc>
+          <defs>
+            <marker id="nv-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/>
+            </marker>
+          </defs>
+          <rect x="190" y="4" width="220" height="52" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/>
+          <text x="300" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#1C2433">React (Vite)</text>
+          <line x1="300" y1="56" x2="300" y2="84" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <rect x="110" y="88" width="380" height="60" rx="8" fill="#1C2433"/>
+          <text x="300" y="115" text-anchor="middle" font-size="18" font-weight="700" fill="#fff">FastAPI</text>
+          <text x="300" y="137" text-anchor="middle" font-size="14" fill="#fff">API, autenticação JWT</text>
+          <g stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)">
+            <line x1="142" y1="148" x2="142" y2="196"/>
+            <line x1="458" y1="148" x2="458" y2="196"/>
+          </g>
+          <g font-size="13" fill="#5A6577">
+            <text x="152" y="178">envio de PDF</text>
+            <text x="448" y="178" text-anchor="end">pergunta</text>
+          </g>
+
+          <!-- coluna da ingestão -->
+          <rect x="4" y="200" width="276" height="64" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/>
+          <text x="142" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#1C2433">Ingestão</text>
+          <text x="142" y="250" text-anchor="middle" font-size="14" fill="#5A6577">loader → chunker</text>
+          <line x1="142" y1="264" x2="142" y2="292" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <text x="152" y="284" font-size="13" fill="#5A6577">indexa em paralelo</text>
+          <g fill="#fff" stroke="#D9DEE6" stroke-width="1.5">
+            <rect x="4" y="296" width="133" height="60" rx="8"/>
+            <rect x="147" y="296" width="133" height="60" rx="8"/>
+            <rect x="4" y="366" width="133" height="60" rx="8"/>
+            <rect x="147" y="366" width="133" height="60" rx="8"/>
+            <rect x="4" y="436" width="276" height="56" rx="8"/>
+          </g>
+          <g text-anchor="middle" fill="#1C2433">
+            <text x="70" y="322" font-size="16" font-weight="700">Qdrant</text>
+            <text x="70" y="342" font-size="13" fill="#5A6577">vetores</text>
+            <text x="213" y="322" font-size="16" font-weight="700">Elasticsearch</text>
+            <text x="213" y="342" font-size="13" fill="#5A6577">texto</text>
+            <text x="70" y="392" font-size="16" font-weight="700">Neo4j</text>
+            <text x="70" y="412" font-size="13" fill="#5A6577">grafo</text>
+            <text x="213" y="392" font-size="16" font-weight="700">MongoDB</text>
+            <text x="213" y="412" font-size="13" fill="#5A6577">metadados</text>
+            <text x="142" y="470" font-size="16" font-weight="700">Redis <tspan font-weight="400" font-size="13" fill="#5A6577">cache</tspan></text>
+          </g>
+
+          <!-- coluna da pergunta -->
+          <rect x="320" y="200" width="276" height="64" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/>
+          <text x="458" y="227" text-anchor="middle" font-size="17" font-weight="700" fill="#1C2433">Agente roteador</text>
+          <text x="458" y="250" text-anchor="middle" font-size="14" fill="#5A6577">o LLM escolhe a ferramenta</text>
+          <line x1="458" y1="264" x2="458" y2="292" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <g fill="#fff" stroke="#D9DEE6" stroke-width="1.5">
+            <rect x="320" y="296" width="276" height="60" rx="8"/>
+            <rect x="320" y="386" width="276" height="60" rx="8"/>
+          </g>
+          <g text-anchor="middle" fill="#1C2433">
+            <text x="458" y="322" font-size="16" font-weight="700">Busca híbrida</text>
+            <text x="458" y="342" font-size="13" fill="#5A6577">Elasticsearch + Qdrant</text>
+            <text x="458" y="412" font-size="16" font-weight="700">Reranking</text>
+            <text x="458" y="432" font-size="13" fill="#5A6577">cross-encoder</text>
+          </g>
+          <line x1="280" y1="326" x2="316" y2="326" stroke="#1F5FBF" stroke-width="2" stroke-dasharray="4 3" marker-start="url(#nv-seta)"/>
+          <line x1="458" y1="356" x2="458" y2="382" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <line x1="458" y1="446" x2="458" y2="472" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nv-seta)"/>
+          <rect x="320" y="476" width="276" height="64" rx="8" fill="#1F5FBF"/>
+          <text x="458" y="503" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">Ollama, LLM local</text>
+          <text x="458" y="526" text-anchor="middle" font-size="14" fill="#fff">resposta citando a fonte</text>
+
+          <!-- observabilidade -->
+          <rect x="4" y="564" width="592" height="64" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="300" y="591" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Observabilidade</text>
+          <text x="300" y="613" text-anchor="middle" font-size="14" fill="#5A6577">saúde dos 5 bancos, latência e erros · Prometheus</text>
+        </svg>
+        <svg class="estreita" viewBox="0 0 340 558" role="img" aria-labelledby="nvm-titulo nvm-desc"><title id="nvm-titulo">Arquitetura do NeuralPDF Intelligence</title><desc id="nvm-desc">O frontend em React chama a API FastAPI. No envio de um PDF, a ingestão indexa em paralelo no Qdrant, Elasticsearch, Neo4j e MongoDB, com Redis como cache. Numa pergunta, o agente roteador faz a busca híbrida, reordena com um cross-encoder e responde com o LLM local no Ollama, citando a fonte. Um painel acompanha a saúde dos 5 bancos.</desc><defs><marker id="nvm-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker></defs><rect x="90" y="4" width="160" height="42" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="31.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">React (Vite)</text><line x1="170" y1="46" x2="170" y2="70" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="30" y="74" width="280" height="54" rx="8" fill="#1C2433" stroke="none" stroke-width="1.5"/><text x="170.0" y="98.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">FastAPI</text><text x="170.0" y="119.0" text-anchor="middle" font-size="13" fill="#fff">API, autenticação JWT</text><line x1="85" y1="128" x2="85" y2="168" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><line x1="255" y1="128" x2="255" y2="168" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><text x="93" y="154" font-size="12" fill="#5A6577">envio de PDF</text><text x="247" y="154" font-size="12" fill="#5A6577" text-anchor="end">pergunta</text><rect x="4" y="172" width="162" height="56" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/><text x="85.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Ingestão</text><text x="85.0" y="218.0" text-anchor="middle" font-size="13" fill="#5A6577">loader → chunker</text><line x1="85" y1="228" x2="85" y2="250" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="4" y="254" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="277.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Qdrant <tspan font-weight="400" font-size="13" fill="#5A6577">vetores</tspan></text><rect x="4" y="296" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="319.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Elasticsearch <tspan font-weight="400" font-size="13" fill="#5A6577">texto</tspan></text><rect x="4" y="338" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="361.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Neo4j <tspan font-weight="400" font-size="13" fill="#5A6577">grafo</tspan></text><rect x="4" y="380" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="403.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">MongoDB <tspan font-weight="400" font-size="13" fill="#5A6577">metadados</tspan></text><rect x="4" y="422" width="162" height="36" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="445.0" text-anchor="middle" font-size="14" font-weight="700" fill="#1C2433">Redis <tspan font-weight="400" font-size="13" fill="#5A6577">cache</tspan></text><rect x="174" y="172" width="162" height="56" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/><text x="255.0" y="197.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Agente roteador</text><text x="255.0" y="218.0" text-anchor="middle" font-size="13" fill="#5A6577">escolhe a ferramenta</text><line x1="255" y1="228" x2="255" y2="250" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="254" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="255.0" y="279.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Busca híbrida</text><text x="255.0" y="300.0" text-anchor="middle" font-size="13" fill="#5A6577">Elasticsearch + Qdrant</text><line x1="255" y1="310" x2="255" y2="332" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="336" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="255.0" y="361.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Reranking</text><text x="255.0" y="382.0" text-anchor="middle" font-size="13" fill="#5A6577">cross-encoder</text><line x1="255" y1="392" x2="255" y2="414" stroke="#1F5FBF" stroke-width="2" marker-end="url(#nvm-seta)"/><rect x="174" y="418" width="162" height="60" rx="8" fill="#1F5FBF" stroke="none" stroke-width="1.5"/><text x="255.0" y="445.0" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">Ollama, LLM local</text><text x="255.0" y="466.0" text-anchor="middle" font-size="13" fill="#fff">cita a fonte</text><rect x="4" y="498" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5" stroke-dasharray="6 4"/><text x="170.0" y="523.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Observabilidade</text><text x="170.0" y="544.0" text-anchor="middle" font-size="13" fill="#5A6577">saúde dos 5 bancos · Prometheus</text></svg>
+        <figcaption>À esquerda, o caminho de um PDF enviado; à direita, o de uma pergunta. Tudo roda na própria máquina com Docker Compose.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="t-decisoes">
+      <h2 id="t-decisoes">Decisões e por quê</h2>
+      <dl class="decisoes">
+        <div>
+          <dt>LLM local, com o Ollama</dt>
+          <dd>O modelo (Llama 3 ou Qwen) roda na própria máquina pelo Ollama, numa API compatível com a da OpenAI. Embeddings e reranking também são locais.</dd>
+          <dd>Por quê: os documentos não saem da máquina, e não há custo por chamada a uma API externa.</dd>
+        </div>
+        <div>
+          <dt>Busca híbrida com reranking</dt>
+          <dd>Cada trecho é indexado no Elasticsearch (texto completo) e no Qdrant (vetores). Os resultados das duas buscas são reordenados por um cross-encoder (<code>ms-marco-MiniLM-L-6-v2</code>) antes de irem para o LLM.</dd>
+          <dd>Por quê: a busca por texto acha o termo exato, a vetorial acha o significado, e o reranking coloca no topo o que de fato responde à pergunta.</dd>
+        </div>
+        <div>
+          <dt>Um agente roteador no lugar de um fluxo fixo</dt>
+          <dd>Em vez de toda pergunta passar pelo mesmo caminho, o LLM decide qual ferramenta usar: busca nos documentos, estado do sistema ou extração.</dd>
+          <dd>Por quê: perguntas diferentes pedem ações diferentes, e cada ferramenta fica separada das outras.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-resultados">
+      <h2 id="t-resultados">Resultados</h2>
+      <ul class="fatos">
+        <li><strong>5</strong> bancos com a saúde monitorada em tempo real (MongoDB, Elasticsearch, Qdrant, Neo4j e Redis)</li>
+        <li><strong>2</strong> buscas combinadas (texto e vetorial), mais reranking</li>
+        <li>LLM, embeddings e reranking rodando localmente</li>
+        <li>Demonstração online que roda só no navegador</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-proximos">
+      <h2 id="t-proximos">Próximos passos</h2>
+      <ul>
+        <li>Editor de páginas de PDF: excluir, reordenar, girar e extrair páginas, e exportar para Word.</li>
+        <li>Testes automatizados no GitHub Actions.</li>
+        <li>Avaliação da qualidade do RAG: precisão da recuperação e das respostas.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-stack-caso">
+      <h2 id="t-stack-caso">Stack</h2>
+      <p class="stack">Python · FastAPI · Pydantic · instructor · sentence-transformers · Ollama · Qdrant · Elasticsearch · Neo4j · MongoDB · Redis · React · Vite · Docker Compose · Prometheus · pytest</p>
+      <p class="links"><a href="https://tutusvip.github.io/neuralpdf-intelligence/" target="_blank" rel="noopener">Abrir a demonstração</a><a href="https://github.com/Tutusvip/neuralpdf-intelligence" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+    </section>
+
+    <footer>
+      <p class="outros">Outros projetos: <a href="sentinel.html">DataOps Sentinel</a><a href="astra.html">Astra K-Line Diagnostics</a></p>
+      <p>Vamos conversar: <a href="mailto:thales.sousa.lima23@gmail.com">thales.sousa.lima23@gmail.com</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

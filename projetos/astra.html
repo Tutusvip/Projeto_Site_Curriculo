@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Astra K-Line Diagnostics: estudo de caso | Thales Sousa</title>
+  <meta name="description" content="Estudo de caso do Astra K-Line Diagnostics: engenharia reversa dos protocolos ISO 9141-2 e KWP2000 a partir de capturas reais, com GUI, CLI, transporte simulado e 139 testes.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Astra K-Line Diagnostics: estudo de caso | Thales Sousa">
+  <meta property="og:description" content="Engenharia reversa de protocolos automotivos em Python, com transporte simulado para testar sem hardware e 139 testes.">
+  <meta property="og:url" content="https://tutusvip.github.io/Projeto_Site_Curriculo/projetos/astra.html">
+  <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/videos/astra.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="caso">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <div class="caso-pagina">
+
+  <nav class="voltar" aria-label="Navegação"><a href="../index.html">← Voltar ao início</a></nav>
+
+  <header class="caso-topo">
+    <h1>Astra K-Line Diagnostics</h1>
+    <p class="caso-lead">Conversar com a central eletrônica de um Astra 2001 exige descobrir, a partir de capturas reais, como o protocolo de diagnóstico funciona na prática.</p>
+    <p class="caso-status">Projeto pessoal, em desenvolvimento. Une a minha formação de Técnico em Eletrônica com engenharia de software.</p>
+    <p class="links"><a href="https://github.com/Tutusvip/astra-kline-diagnostics" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+  </header>
+
+  <figure class="video">
+    <video controls preload="metadata" playsinline poster="../assets/videos/astra.jpg"><source src="../assets/videos/astra.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="../assets/videos/astra.vtt" default></video>
+    <figcaption>Demonstração narrada usando o transporte simulado, sem carro e sem cabo.</figcaption>
+  </figure>
+
+  <main id="conteudo">
+
+    <section aria-labelledby="t-problema">
+      <h2 id="t-problema">O problema</h2>
+      <p>
+        O Chevrolet/Opel Astra G (2001) fala pela linha K (K-Line), com os protocolos ISO 9141-2 e KWP2000.
+        Entre a norma e o carro real há muitos detalhes: qual forma de inicialização a central aceita, que tipo de
+        sessão ela espera, como lidar com eco e ruído na linha.
+      </p>
+      <p>
+        Além disso, o hardware só está disponível quando estou no carro com o cabo. O desenvolvimento não podia
+        depender disso a cada mudança.
+      </p>
+    </section>
+
+    <section aria-labelledby="t-construi">
+      <h2 id="t-construi">O que construí</h2>
+      <ul>
+        <li>Uma ferramenta em Python que fala com a central pelo cabo VAG KKL 409.1: inicialização 5-baud e Fast Init, protocolos KW82 e KWP2000 (ISO 14230), leitura e limpeza de códigos de falha (DTCs), blocos de medição, Security Access (Seed/Key) e pareamento de telecomando.</li>
+        <li>Interface gráfica com sniffer em tempo real de tudo o que é enviado e recebido, uma CLI e um <code>.exe</code> portátil que roda em qualquer Windows sem Python instalado.</li>
+        <li>Uma ECU simulada que responde aos mesmos serviços, para desenvolver e testar sem o carro.</li>
+        <li>Um catálogo de peças e ferramentas em PostgreSQL, primeiro passo de um assistente de reparo.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-arquitetura">
+      <h2 id="t-arquitetura">Arquitetura</h2>
+      <figure class="diagrama">
+        <svg class="larga" viewBox="0 0 600 560" role="img" aria-labelledby="as-titulo as-desc">
+          <title id="as-titulo">Arquitetura em camadas do Astra K-Line Diagnostics</title>
+          <desc id="as-desc">Camadas de cima para baixo: interfaces (GUI e CLI), serviços de diagnóstico, protocolo, framing e a interface de transporte. Abaixo dela há duas implementações: o cabo K-Line real e a ECU simulada usada nos testes. Cada camada só conhece a camada de baixo.</desc>
+          <defs>
+            <marker id="as-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/>
+            </marker>
+          </defs>
+          <g fill="#fff" stroke="#D9DEE6" stroke-width="1.5">
+            <rect x="4" y="4" width="290" height="64" rx="8"/>
+            <rect x="306" y="4" width="290" height="64" rx="8"/>
+            <rect x="4" y="96" width="592" height="64" rx="8"/>
+            <rect x="4" y="188" width="592" height="64" rx="8"/>
+            <rect x="4" y="280" width="592" height="64" rx="8"/>
+          </g>
+          <g text-anchor="middle" fill="#1C2433">
+            <text x="149" y="31" font-size="17" font-weight="700">Interface gráfica</text>
+            <text x="149" y="53" font-size="14" fill="#5A6577">CustomTkinter, com sniffer</text>
+            <text x="451" y="31" font-size="17" font-weight="700">CLI</text>
+            <text x="451" y="53" font-size="14" fill="#5A6577">texto, também no .exe</text>
+            <text x="300" y="123" font-size="17" font-weight="700">Serviços de diagnóstico</text>
+            <text x="300" y="145" font-size="14" fill="#5A6577">ler e limpar DTCs, Security Access, pareamento</text>
+            <text x="300" y="215" font-size="17" font-weight="700">Protocolo</text>
+            <text x="300" y="237" font-size="14" fill="#5A6577">5-baud init, Fast Init, eco, retry e keep-alive</text>
+            <text x="300" y="307" font-size="17" font-weight="700">Framing</text>
+            <text x="300" y="329" font-size="14" fill="#5A6577">quadros KW82 e KWP2000, checksum, DTCs</text>
+          </g>
+          <g stroke="#1F5FBF" stroke-width="2" marker-end="url(#as-seta)">
+            <line x1="149" y1="68" x2="149" y2="92"/>
+            <line x1="451" y1="68" x2="451" y2="92"/>
+            <line x1="300" y1="160" x2="300" y2="184"/>
+            <line x1="300" y1="252" x2="300" y2="276"/>
+            <line x1="300" y1="344" x2="300" y2="368"/>
+          </g>
+          <rect x="4" y="372" width="592" height="64" rx="8" fill="#1C2433"/>
+          <text x="300" y="399" text-anchor="middle" font-size="17" font-weight="700" fill="#fff">ITransport</text>
+          <text x="300" y="421" text-anchor="middle" font-size="14" fill="#fff">nenhuma camada acima sabe com quem está falando</text>
+          <g stroke="#1F5FBF" stroke-width="2" marker-end="url(#as-seta)">
+            <line x1="149" y1="436" x2="149" y2="484"/>
+            <line x1="451" y1="436" x2="451" y2="484"/>
+          </g>
+          <rect x="4" y="488" width="290" height="68" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/>
+          <rect x="306" y="488" width="290" height="68" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="2"/>
+          <g text-anchor="middle" fill="#1C2433">
+            <text x="149" y="517" font-size="17" font-weight="700">Cabo K-Line real</text>
+            <text x="149" y="539" font-size="14" fill="#5A6577">pyserial, cabo KKL 409.1</text>
+            <text x="451" y="517" font-size="17" font-weight="700">ECU simulada</text>
+            <text x="451" y="539" font-size="14" fill="#5A6577">testes sem hardware</text>
+          </g>
+        </svg>
+        <svg class="estreita" viewBox="0 0 340 474" role="img" aria-labelledby="asm-titulo asm-desc"><title id="asm-titulo">Arquitetura em camadas do Astra K-Line Diagnostics</title><desc id="asm-desc">Camadas de cima para baixo: interfaces (GUI e CLI), serviços de diagnóstico, protocolo, framing e a interface de transporte, com duas implementações: o cabo K-Line real e a ECU simulada usada nos testes.</desc><defs><marker id="asm-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker></defs><rect x="4" y="4" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="29.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Interface gráfica</text><text x="85.0" y="50.0" text-anchor="middle" font-size="13" fill="#5A6577">com sniffer</text><rect x="174" y="4" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="255.0" y="29.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">CLI</text><text x="255.0" y="50.0" text-anchor="middle" font-size="13" fill="#5A6577">também no .exe</text><line x1="85" y1="60" x2="85" y2="82" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><line x1="255" y1="60" x2="255" y2="82" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="86" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="111.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Serviços de diagnóstico</text><text x="170.0" y="132.0" text-anchor="middle" font-size="13" fill="#5A6577">DTCs, Security Access, pareamento</text><line x1="170" y1="142" x2="170" y2="164" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="168" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="193.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Protocolo</text><text x="170.0" y="214.0" text-anchor="middle" font-size="13" fill="#5A6577">5-baud, Fast Init, eco, retry, keep-alive</text><line x1="170" y1="224" x2="170" y2="246" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="250" width="332" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="170.0" y="275.0" text-anchor="middle" font-size="16" font-weight="700" fill="#1C2433">Framing</text><text x="170.0" y="296.0" text-anchor="middle" font-size="13" fill="#5A6577">KW82, KWP2000, checksum, DTCs</text><line x1="170" y1="306" x2="170" y2="328" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="332" width="332" height="56" rx="8" fill="#1C2433" stroke="none" stroke-width="1.5"/><text x="170.0" y="357.0" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">ITransport</text><text x="170.0" y="378.0" text-anchor="middle" font-size="13" fill="#fff">as camadas de cima não sabem com quem falam</text><line x1="85" y1="388" x2="85" y2="410" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><line x1="255" y1="388" x2="255" y2="410" stroke="#1F5FBF" stroke-width="2" marker-end="url(#asm-seta)"/><rect x="4" y="414" width="162" height="56" rx="8" fill="#fff" stroke="#D9DEE6" stroke-width="1.5"/><text x="85.0" y="439.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">Cabo K-Line real</text><text x="85.0" y="460.0" text-anchor="middle" font-size="13" fill="#5A6577">pyserial, KKL 409.1</text><rect x="174" y="414" width="162" height="56" rx="8" fill="#fff" stroke="#1F5FBF" stroke-width="1.5"/><text x="255.0" y="439.0" text-anchor="middle" font-size="15" font-weight="700" fill="#1C2433">ECU simulada</text><text x="255.0" y="460.0" text-anchor="middle" font-size="13" fill="#5A6577">testes sem hardware</text></svg>
+        <figcaption>Cada camada só conhece a de baixo. O catálogo de peças em PostgreSQL fica à parte, num módulo próprio.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="t-decisoes">
+      <h2 id="t-decisoes">Decisões e por quê</h2>
+      <dl class="decisoes">
+        <div>
+          <dt>Transporte simulado para testar sem hardware</dt>
+          <dd>Toda a comunicação passa por uma interface de transporte (<code>ITransport</code>) com duas implementações: o cabo real e uma ECU simulada que responde à inicialização e aos serviços de diagnóstico.</dd>
+          <dd>Por quê: o desenvolvimento avançou sem o cabo em mãos, e os testes rodam em qualquer máquina, inclusive em Docker.</dd>
+        </div>
+        <div>
+          <dt>Camadas separadas, cada uma testável sozinha</dt>
+          <dd>Interfaces, serviços, protocolo, framing e transporte ficam em módulos diferentes, e cada um só conhece o de baixo. A interface gráfica e a CLI não sabem nada de protocolo nem de hardware.</dd>
+          <dd>Por quê: dá para trocar o transporte sem mexer no resto. O suporte a CAN bus, por exemplo, está planejado como um novo transporte.</dd>
+        </div>
+        <div>
+          <dt>Validar no carro e registrar o que a norma não diz</dt>
+          <dd>Alguns valores só apareceram testando contra a central real: ela só aceita Fast Init (o 5-baud nunca respondeu), a sessão de diagnóstico usa <code>session_type=0x92</code> e o motor responde no endereço <code>0x11</code>. Os testes no carro também revelaram dois bugs reais, no parser KWP2000 e no buffer da serial, que foram corrigidos.</dd>
+          <dd>Por quê: em engenharia reversa, o que vale é o que o hardware responde. Cada descoberta fica documentada no repositório, com as capturas brutas.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-resultados">
+      <h2 id="t-resultados">Resultados</h2>
+      <ul class="fatos">
+        <li><strong>139</strong> testes automatizados, nenhum precisa do cabo físico</li>
+        <li><strong>25</strong> peças reais do Astra G no catálogo, cobrindo 9 sistemas</li>
+        <li>Inicialização e início de sessão confirmados no carro real, de forma repetível</li>
+      </ul>
+      <p>Ainda falta validar no carro a leitura de códigos de falha e de identificação; a correção que deve resolver isso já está implementada e aguarda teste.</p>
+    </section>
+
+    <section aria-labelledby="t-proximos">
+      <h2 id="t-proximos">Próximos passos</h2>
+      <ul>
+        <li>Validar no carro se o <code>TesterPresent</code> de reforço resolve a leitura de DTCs e de identificação.</li>
+        <li>Localizar o módulo de alarme e imobilizador: até agora, todas as posições do cabo respondem com o endereço do motor.</li>
+        <li>Continuar o catálogo de peças para outros veículos.</li>
+        <li>Suporte a CAN bus, com um adaptador ELM327 e <code>python-OBD</code> como um novo transporte.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-stack-caso">
+      <h2 id="t-stack-caso">Stack</h2>
+      <p class="stack">Python · pyserial · CustomTkinter · PostgreSQL · Docker · pytest</p>
+      <p class="links"><a href="https://github.com/Tutusvip/astra-kline-diagnostics" target="_blank" rel="noopener">Ver o código no GitHub</a></p>
+    </section>
+
+    <footer>
+      <p class="outros">Outros projetos: <a href="sentinel.html">DataOps Sentinel</a><a href="neuralpdf.html">NeuralPDF Intelligence</a></p>
+      <p>Vamos conversar: <a href="mailto:thales.sousa.lima23@gmail.com">thales.sousa.lima23@gmail.com</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

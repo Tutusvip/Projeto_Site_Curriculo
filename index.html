@@ -24,6 +24,7 @@
     </div>
     <h1>Thales Sousa</h1>
     <p class="cargo">Engenheiro de Dados</p>
+    <p class="disponivel">Aberto a vagas de Engenharia de Dados (pleno), remoto ou híbrido</p>
     <p class="resumo">
       Construo pipelines que levam dados de ERPs, CRMs e APIs até painéis e agentes de IA:
       ETL em Python e Pentaho, Arquitetura Medallion em PostgreSQL, monitoramento das cargas
@@ -42,11 +43,25 @@
 
   <main id="conteudo">
 
+    <!--
+      Vídeo de apresentação (60 a 90 s). Para publicar, salve os arquivos em assets/videos/
+      (apresentacao.mp4, apresentacao.jpg e apresentacao.vtt) e tire este bloco do comentário.
+
+    <section aria-labelledby="t-apresentacao">
+      <h2 id="t-apresentacao">Apresentação</h2>
+      <figure class="video">
+        <video controls preload="metadata" playsinline poster="assets/videos/apresentacao.jpg"><source src="assets/videos/apresentacao.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="assets/videos/apresentacao.vtt" default></video>
+        <figcaption>Um minuto sobre quem eu sou, o que faço e o que procuro.</figcaption>
+      </figure>
+    </section>
+    -->
+
     <section aria-labelledby="t-projetos">
       <h2 id="t-projetos">Projetos</h2>
 
       <article class="projeto destaque">
-        <h3><a href="https://github.com/Tutusvip/dataops-sentinel" target="_blank" rel="noopener">DataOps Sentinel</a></h3>
+        <a class="capa-link" href="projetos/sentinel.html" tabindex="-1" aria-hidden="true"><img class="capa" src="assets/videos/sentinel.jpg" alt="Capa do vídeo de demonstração do DataOps Sentinel" width="1280" height="720" loading="lazy"></a>
+        <h3><a href="projetos/sentinel.html">DataOps Sentinel</a></h3>
         <p>
           Auditor de governança para PostgreSQL e para o ETL que o alimenta. Funciona como servidor MCP,
           para agentes de IA, e como linha de comando, para pessoas e CI. Ele verifica nomenclatura, camadas
@@ -59,28 +74,63 @@
           <li>Validado em um banco de produção com <strong>~250</strong> tabelas</li>
         </ul>
         <p class="stack">Python · PostgreSQL · MCP · Pentaho · dbt · Airflow · Docker · pytest</p>
+        <p class="links"><a href="projetos/sentinel.html">Ver estudo de caso</a><a href="https://github.com/Tutusvip/dataops-sentinel" target="_blank" rel="noopener">Ver o código</a></p>
       </article>
 
       <article class="projeto">
-        <h3><a href="https://tutusvip.github.io/neuralpdf-intelligence/" target="_blank" rel="noopener">NeuralPDF Intelligence</a></h3>
+        <a class="capa-link" href="projetos/neuralpdf.html" tabindex="-1" aria-hidden="true"><img class="capa" src="assets/videos/neuralpdf.jpg" alt="Capa do vídeo de demonstração do NeuralPDF Intelligence" width="1280" height="720" loading="lazy"></a>
+        <h3><a href="projetos/neuralpdf.html">NeuralPDF Intelligence</a></h3>
         <p>
           Plataforma para conversar com documentos PDF. Combina busca híbrida (texto e semântica, com
           reranking), chat com RAG, tradução e extração de dados de imagens. O LLM roda localmente,
           então os documentos não saem da máquina.
         </p>
+        <ul class="fatos">
+          <li><strong>2</strong> buscas combinadas, mais reranking</li>
+          <li><strong>5</strong> bancos monitorados</li>
+        </ul>
         <p class="stack">FastAPI · React · Qdrant · Elasticsearch · Neo4j · MongoDB · Redis · Ollama</p>
-        <p class="links"><a href="https://tutusvip.github.io/neuralpdf-intelligence/" target="_blank" rel="noopener">Abrir a demonstração</a><a href="https://github.com/Tutusvip/neuralpdf-intelligence" target="_blank" rel="noopener">Ver o código</a></p>
+        <p class="links"><a href="projetos/neuralpdf.html">Ver estudo de caso</a><a href="https://tutusvip.github.io/neuralpdf-intelligence/" target="_blank" rel="noopener">Abrir a demonstração</a><a href="https://github.com/Tutusvip/neuralpdf-intelligence" target="_blank" rel="noopener">Ver o código</a></p>
       </article>
 
       <article class="projeto">
-        <h3><a href="https://github.com/Tutusvip/astra-kline-diagnostics" target="_blank" rel="noopener">Astra K-Line Diagnostics</a></h3>
+        <a class="capa-link" href="projetos/astra.html" tabindex="-1" aria-hidden="true"><img class="capa" src="assets/videos/astra.jpg" alt="Capa do vídeo de demonstração do Astra K-Line Diagnostics" width="1280" height="720" loading="lazy"></a>
+        <h3><a href="projetos/astra.html">Astra K-Line Diagnostics</a></h3>
         <p>
           Engenharia reversa de protocolos automotivos (ISO 9141-2 e KWP2000) a partir de capturas reais,
           com interface gráfica, linha de comando e um catálogo de peças em PostgreSQL. Une a minha formação
           em eletrônica com software. Em desenvolvimento.
         </p>
-        <p class="stack">Python · PostgreSQL · pytest · 139 testes</p>
+        <ul class="fatos">
+          <li><strong>139</strong> testes, sem precisar do carro</li>
+          <li><strong>25</strong> peças reais no catálogo</li>
+        </ul>
+        <p class="stack">Python · PostgreSQL · pytest</p>
+        <p class="links"><a href="projetos/astra.html">Ver estudo de caso</a><a href="https://github.com/Tutusvip/astra-kline-diagnostics" target="_blank" rel="noopener">Ver o código</a></p>
       </article>
+    </section>
+
+    <section aria-labelledby="t-trabalho">
+      <h2 id="t-trabalho">Como eu trabalho</h2>
+      <dl class="principios">
+        <div>
+          <dt>Investigar até a causa raiz</dt>
+          <dd>Aprendi no suporte técnico e levo para os dados. No Astra, foi testando contra a central real que descobri o tipo de sessão que ela aceita e corrigi dois bugs que só apareciam no carro.</dd>
+        </div>
+        <div>
+          <dt>Testar antes de confiar</dt>
+          <dd>Mais de 700 testes automatizados no Sentinel e 139 no Astra, onde os testes de protocolo rodam contra uma ECU simulada, sem depender do carro.</dd>
+        </div>
+        <div>
+          <dt>Segurança por design</dt>
+          <dd>O Sentinel é somente leitura desde a conexão e nunca altera o banco. No NeuralPDF, o LLM roda localmente, então os documentos não saem da máquina.</dd>
+        </div>
+        <div>
+          <dt>Documentar para o time</dt>
+          <dd>READMEs em português e inglês no Sentinel e no NeuralPDF, roadmap público com o que foi entregue e o que vem depois, e specs e planos de cada fase no Astra.</dd>
+        </div>
+      </dl>
+      <p class="abertura">Gosto de aprender tecnologia nova na prática: MCP, agentes e LLMs locais entraram nos meus projetos assim que surgiram. Aberto a colaborar em projetos e ideias.</p>
     </section>
 
     <section aria-labelledby="t-trajetoria">
@@ -141,6 +191,8 @@
         <li><strong>Ciência da Computação</strong>, Universidade Católica de Brasília: conclusão prevista para jun/2027</li>
         <li><strong>Técnico em Eletrônica</strong>, Instituto Federal de Brasília: 2018 a 2022</li>
       </ul>
+      <details class="todos-certs">
+        <summary>Ver todos os certificados</summary>
       <ul class="certs">
         <li>Fundamentos de Engenharia de Dados, Data Science Academy (2026)</li>
         <li>MLOps for Generative AI, Google Cloud (2026)</li>
@@ -155,6 +207,7 @@
         <li><a href="assets/Certificados/CursoSrum.jpg" target="_blank" rel="noopener">Scrum Fundamentals Certified</a>, ScrumStudy (2025)</li>
         <li><a href="assets/Certificados/CursoMetabase.jpg" target="_blank" rel="noopener">Metabase</a>, Udemy (2024)</li>
       </ul>
+      </details>
     </section>
 
 

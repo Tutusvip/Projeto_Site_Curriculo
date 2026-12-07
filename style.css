@@ -186,3 +186,130 @@ footer p { margin: 0; font-size: 1.15rem; font-weight: 600; }
 .copiar:hover { background: #fff; }
 .copiar:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
 @media print { .copiar { display: none; } }
+
+/* Disponibilidade */
+.disponivel {
+  margin: -.5rem 0 1.5rem;
+  padding-left: .9rem;
+  border-left: 3px solid var(--azul);
+  font-weight: 600;
+  font-size: .98rem;
+  line-height: 1.45;
+}
+
+/* Capa dos projetos */
+.capa-link { display: block; margin-bottom: 1rem; }
+.capa {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 1px solid var(--linha);
+  border-radius: 8px;
+  background: #E9EDF2;
+  color: var(--suave);
+  font-size: .9rem;
+}
+.projeto .fatos { margin: .25rem 0 1rem; }
+.projeto:not(.destaque) .fatos strong { font-size: 1.2rem; }
+
+/* Como eu trabalho */
+.principios { margin: 0; }
+.principios div { padding: 1rem 0; border-bottom: 1px solid var(--linha); }
+.principios div:first-child { padding-top: 0; }
+.principios dt { font-weight: 700; font-size: 1.1rem; }
+.principios dd { margin: .25rem 0 0; color: var(--suave); }
+.abertura { margin: 1.5rem 0 0; font-size: 1.1rem; font-weight: 500; }
+
+/* Certificados recolhidos */
+.todos-certs summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--azul);
+  margin-bottom: .75rem;
+}
+.todos-certs[open] summary { margin-bottom: 1rem; }
+
+/* Estudo de caso */
+.caso-pagina {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+.voltar { padding: 2rem 0 0; font-weight: 600; }
+.voltar a { text-decoration: none; }
+.voltar a:hover { text-decoration: underline; }
+.caso-topo { padding: 2.25rem 0 2rem; }
+.caso-topo h1 { font-size: clamp(2.1rem, 7vw, 3rem); }
+.caso-lead {
+  margin: 1rem 0 1.25rem;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: 44ch;
+}
+.caso-status { margin: 0 0 1rem; color: var(--suave); font-size: .95rem; }
+.video { margin: 0 0 1rem; }
+.video video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: var(--texto);
+  border-radius: 8px;
+}
+.video figcaption { margin-top: .5rem; color: var(--suave); font-size: .9rem; }
+.caso main { max-width: none; }
+.caso main section { padding: 2.5rem 0; }
+.caso main p, .caso main li { max-width: var(--medida); }
+.caso main ul { padding-left: 1.1rem; }
+.caso main li + li { margin-top: .4rem; }
+.diagrama { margin: 0; }
+.diagrama svg {
+  display: block;
+  width: 100%;
+  max-width: 40rem;
+  height: auto;
+  margin: 0 auto;
+  font-family: "Archivo", system-ui, sans-serif;
+}
+.diagrama figcaption { margin-top: 1rem; color: var(--suave); font-size: .95rem; }
+.decisoes { margin: 0; }
+.decisoes div { padding: 1.25rem 0; border-bottom: 1px solid var(--linha); }
+.decisoes div:first-child { padding-top: 0; }
+.decisoes dt { font-weight: 700; font-size: 1.15rem; margin-bottom: .35rem; }
+.decisoes dd { margin: 0; }
+.decisoes dd + dd { margin-top: .5rem; color: var(--suave); }
+.caso .fatos { flex-direction: column; gap: .6rem; }
+.caso .fatos strong { margin-right: .35rem; }
+.caso footer { margin-top: 0; }
+.outros { margin: 0 0 1rem; color: var(--suave); }
+.outros a { margin-right: 1rem; font-weight: 600; white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .caso-pagina { padding: 0 1.1rem; }
+  .voltar { padding-top: 1.25rem; }
+  .caso-topo { padding: 1.5rem 0 1.5rem; }
+  .caso-lead { font-size: 1.1rem; }
+  .decisoes dt { font-size: 1.05rem; }
+}
+
+@media (min-width: 700px) {
+  .projeto:not(.destaque) {
+    display: grid;
+    grid-template-columns: 13rem minmax(0, 1fr);
+    column-gap: 1.75rem;
+    align-items: start;
+  }
+  .projeto:not(.destaque) .capa-link { grid-row: 1 / span 6; margin: .3rem 0 0; }
+  .projeto:not(.destaque) > :not(.capa-link) { grid-column: 2; }
+}
+
+/* Diagrama: versão larga no PC, empilhada no celular */
+.diagrama svg.estreita { display: none; max-width: 24rem; }
+@media (max-width: 600px) {
+  .diagrama svg.larga { display: none; }
+  .diagrama svg.estreita { display: block; }
+}
+.caso main .fatos { padding-left: 0; }
+.decisoes div:last-child { border-bottom: 0; padding-bottom: 0; }

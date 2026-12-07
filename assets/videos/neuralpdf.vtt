@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:11.829
+NeuralPDF Intelligence: uma plataforma que eu construí para conversar com documentos PDF usando inteligência artificial.
+
+00:00:12.631 --> 00:00:23.078
+Esta é a demonstração online. Ela roda direto no navegador, com documentos fictícios e respostas de exemplo.
+
+00:00:23.882 --> 00:00:39.651
+Na busca, o sistema combina texto completo, no Elasticsearch, com busca por significado, em vetores no Qdrant. Depois, um reranker ordena os trechos mais relevantes.
+
+00:00:40.466 --> 00:00:51.519
+No chat, a resposta é gerada com RAG: o modelo lê os trechos recuperados e mostra de qual documento veio cada informação.
+
+00:00:52.328 --> 00:01:04.090
+Um agente roteador decide qual ferramenta usar em cada pergunta: buscar nos documentos, consultar o estado do sistema ou extrair dados.
+
+00:01:04.897 --> 00:01:18.978
+O painel de observabilidade mostra a saúde dos cinco bancos, MongoDB, Elasticsearch, Qdrant, Neo4j e Redis, e a latência de cada etapa do pipeline.
+
+00:01:19.781 --> 00:01:29.501
+Na versão completa, o modelo de linguagem roda localmente, com Ollama, então os documentos não saem da máquina.
+
+00:01:30.303 --> 00:01:38.377
+A demonstração e o código completo estão no meu GitHub. Obrigado por assistir.
