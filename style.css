@@ -259,6 +259,7 @@ main { display: block; }
 }
 .contato-acoes > :first-child { margin-top: 0; }
 .rodape { grid-column: 1 / -1; }
+.contato-intro { margin: 1.25rem 0 0; max-width: 52ch; color: var(--suave); font-size: 1.1rem; line-height: 1.6; }
 .contato h2 { margin: 0; max-width: 20ch; font-size: clamp(2rem, 4.2vw, 3.4rem); font-weight: 800; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance; }
 .email { margin: 1.75rem 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-size: clamp(1.05rem, 2vw, 1.3rem); }
 .email a { color: var(--texto); overflow-wrap: anywhere; }
