@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E141F">
+  <title>Sistema de Gestão Nature Tabacos: estudo de caso | Thales Sousa</title>
+  <meta name="description" content="Estudo de caso do sistema de gestão que desenvolvi para a Nature Tabacos: produção, conferência, pedidos, financeiro e painel executivo, do levantamento de requisitos à implantação.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Sistema de Gestão Nature Tabacos: estudo de caso | Thales Sousa">
+  <meta property="og:description" content="Sistema web feito para um cliente real, do levantamento de requisitos com a equipe até a implantação com Docker.">
+  <meta property="og:url" content="https://tutusvip.github.io/Projeto_Site_Curriculo/projetos/nature.html">
+  <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/videos/nature.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="caso">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="../index.html">Thales Sousa</a>
+      <nav class="topo-nav" aria-label="Principal">
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../index.html#como-trabalho">Como trabalho</a>
+        <a href="../index.html#experiencia">Experiência</a>
+      </nav>
+      <a class="cta" href="mailto:thales.sousa.lima23@gmail.com">Fale comigo</a>
+    </div>
+  </header>
+  <div class="caso-pagina">
+
+  <nav class="voltar" aria-label="Navegação"><a href="../index.html">← Voltar ao início</a></nav>
+
+  <header class="caso-topo">
+    <h1>Sistema de Gestão Nature Tabacos</h1>
+    <p class="caso-lead">Uma indústria com mais de uma fábrica precisava saber, com confiança, quanto foi produzido, quanto se perdeu e por quê.</p>
+    <p class="caso-status">Projeto para cliente, feito por mim do levantamento de requisitos à implantação. O código e os dados pertencem à empresa e são privados; a demonstração usa uma cópia com dados fictícios.</p>
+  </header>
+
+  <figure class="video">
+    <video controls preload="metadata" playsinline poster="../assets/videos/nature.jpg"><source src="../assets/videos/nature.mp4" type="video/mp4"><track kind="captions" srclang="pt-BR" label="Português" src="../assets/videos/nature.vtt" default></video>
+    <figcaption>O sistema rodando de verdade numa cópia isolada, com pessoas, fábricas, produtos e valores inventados.</figcaption>
+  </figure>
+
+  <main id="conteudo">
+
+    <section aria-labelledby="t-problema">
+      <h2 id="t-problema">O problema</h2>
+      <p>
+        A produção era declarada por quem produzia e conferida depois, e a informação ficava espalhada.
+        Faltava uma visão única e confiável: o que foi declarado, o que foi realmente aprovado, quanto se perdeu
+        em cada fábrica e qual foi o motivo.
+      </p>
+    </section>
+
+    <section aria-labelledby="t-como">
+      <h2 id="t-como">Como desenvolvi</h2>
+      <ol class="passos">
+        <li><strong>Entender a operação com a equipe.</strong> Conversei com o pessoal da empresa para mapear quem produz, quem confere e quem decide, e quais informações cada um precisa no dia a dia. O painel que a gestão já usava virou a referência para o novo painel executivo.</li>
+        <li><strong>Transformar em especificação.</strong> Escrevi os requisitos, o modelo de dados e uma especificação para cada módulo: usuários e permissões, validação cruzada da produção, financeiro e estoque.</li>
+        <li><strong>Construir em versões.</strong> Entreguei em fases, da primeira versão à 1.0. No caminho, o banco migrou de SQLite para PostgreSQL, para aguentar vários usuários ao mesmo tempo.</li>
+        <li><strong>Revisar antes de entregar.</strong> Fiz auditorias de segurança, de usabilidade e de conformidade com a especificação, além de testes automatizados no navegador.</li>
+        <li><strong>Implantar.</strong> Tudo roda em contêineres Docker atrás de um Nginx, e o sistema pode ser instalado no celular como aplicativo (PWA).</li>
+      </ol>
+    </section>
+
+    <section aria-labelledby="t-regras">
+      <h2 id="t-regras">As regras básicas que o sistema garante</h2>
+      <ul>
+        <li><strong>Nenhuma produção conta antes de ser conferida.</strong> Painéis e relatórios usam só o que foi aprovado na conferência.</li>
+        <li><strong>Perda exige motivo.</strong> Se a quantidade aprovada é menor que a declarada, o sistema obriga a informar a causa, o que permite analisar a causa raiz das perdas.</li>
+        <li><strong>Quem produziu e quem conferiu ficam separados</strong> em cada registro.</li>
+        <li><strong>Cada cargo vê só o que a sua permissão libera</strong>, e o gerente de uma fábrica vê só a fábrica dele.</li>
+        <li><strong>Toda ação fica registrada</strong> num log de auditoria, com usuário, data e origem.</li>
+        <li><strong>O estoque avisa</strong> quando um produto fica abaixo do nível mínimo.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-arquitetura">
+      <h2 id="t-arquitetura">Arquitetura</h2>
+      <figure class="diagrama">
+        <svg class="larga" viewBox="0 0 600 300" role="img" aria-labelledby="na-titulo na-desc">
+          <title id="na-titulo">Arquitetura do Sistema de Gestão Nature Tabacos</title>
+          <desc id="na-desc">O navegador ou o aplicativo instalado no celular acessa um Nginx. O Nginx entrega o frontend em React e encaminha as chamadas da API para o backend em FastAPI, que grava no PostgreSQL. Tudo roda em contêineres Docker.</desc>
+          <defs>
+            <marker id="na-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="#7DB4FF"/>
+            </marker>
+          </defs>
+          <rect x="4" y="4" width="592" height="60" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/>
+          <text x="300" y="30" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">Navegador ou celular (PWA)</text>
+          <text x="300" y="51" text-anchor="middle" font-size="14" fill="#A3AEBF">uma tela por perfil: fiscal, gerente, administrativo e gestor</text>
+          <line x1="300" y1="64" x2="300" y2="88" stroke="#7DB4FF" stroke-width="2" marker-end="url(#na-seta)"/>
+          <rect x="4" y="92" width="592" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/>
+          <text x="300" y="126" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">Nginx</text>
+          <line x1="150" y1="148" x2="150" y2="172" stroke="#7DB4FF" stroke-width="2" marker-end="url(#na-seta)"/>
+          <line x1="450" y1="148" x2="450" y2="172" stroke="#7DB4FF" stroke-width="2" marker-end="url(#na-seta)"/>
+          <rect x="4" y="176" width="290" height="60" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/>
+          <text x="149" y="202" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">Frontend</text>
+          <text x="149" y="223" text-anchor="middle" font-size="14" fill="#A3AEBF">React, TypeScript, Chart.js, mapa</text>
+          <rect x="306" y="176" width="290" height="60" rx="8" fill="#1F2A3B" stroke="#F5B84B" stroke-width="1.5"/>
+          <text x="451" y="202" text-anchor="middle" font-size="17" font-weight="700" fill="#E8EDF4">API FastAPI</text>
+          <text x="451" y="223" text-anchor="middle" font-size="14" fill="#E8EDF4">permissões, regras, auditoria</text>
+          <line x1="451" y1="236" x2="451" y2="256" stroke="#7DB4FF" stroke-width="2" marker-end="url(#na-seta)"/>
+          <rect x="306" y="260" width="290" height="36" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/>
+          <text x="451" y="284" text-anchor="middle" font-size="16" font-weight="700" fill="#E8EDF4">PostgreSQL</text>
+          <text x="149" y="284" text-anchor="middle" font-size="14" fill="#A3AEBF">tudo em contêineres Docker</text>
+        </svg>
+        <svg class="estreita" viewBox="0 0 340 380" role="img" aria-labelledby="nam-titulo nam-desc"><title id="nam-titulo">Arquitetura do Sistema de Gestão Nature Tabacos</title><desc id="nam-desc">Navegador ou celular, Nginx, frontend em React e API em FastAPI, e o banco PostgreSQL, tudo em Docker.</desc><defs><marker id="nam-seta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7DB4FF"/></marker></defs><rect x="4" y="4" width="332" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="170" y="29" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Navegador ou celular (PWA)</text><text x="170" y="50" text-anchor="middle" font-size="13" fill="#A3AEBF">uma tela por perfil</text><line x1="170" y1="60" x2="170" y2="82" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nam-seta)"/><rect x="4" y="86" width="332" height="44" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="170" y="114" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Nginx</text><line x1="85" y1="130" x2="85" y2="152" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nam-seta)"/><line x1="255" y1="130" x2="255" y2="152" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nam-seta)"/><rect x="4" y="156" width="162" height="56" rx="8" fill="#161F2D" stroke="#3A475C" stroke-width="1.5"/><text x="85" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">Frontend</text><text x="85" y="202" text-anchor="middle" font-size="13" fill="#A3AEBF">React</text><rect x="174" y="156" width="162" height="56" rx="8" fill="#1F2A3B" stroke="#F5B84B" stroke-width="1.5"/><text x="255" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">API FastAPI</text><text x="255" y="202" text-anchor="middle" font-size="13" fill="#E8EDF4">regras e auditoria</text><line x1="255" y1="212" x2="255" y2="234" stroke="#7DB4FF" stroke-width="2" marker-end="url(#nam-seta)"/><rect x="174" y="238" width="162" height="44" rx="8" fill="#161F2D" stroke="#7DB4FF" stroke-width="1.5"/><text x="255" y="266" text-anchor="middle" font-size="15" font-weight="700" fill="#E8EDF4">PostgreSQL</text><text x="170" y="320" text-anchor="middle" font-size="13" fill="#A3AEBF">tudo em contêineres Docker</text></svg>
+        <figcaption>O frontend nunca fala direto com o banco: toda regra e toda permissão passam pela API.</figcaption>
+      </figure>
+    </section>
+
+    <section aria-labelledby="t-decisoes">
+      <h2 id="t-decisoes">Decisões e por quê</h2>
+      <dl class="decisoes">
+        <div>
+          <dt>Permissões por cargo, guardadas no banco</dt>
+          <dd>Cada cargo tem uma lista de permissões (ver, criar, validar, exportar) por módulo, e a API confere essa permissão nas rotas, não só na tela.</dd>
+          <dd>Por quê: a empresa pode criar um cargo novo ou mudar o que alguém acessa sem mudar o código.</dd>
+        </div>
+        <div>
+          <dt>Calcular uma vez, na conferência</dt>
+          <dd>Os valores que dependem de regras de negócio são calculados quando a produção é aprovada e ficam gravados. Os painéis só somam o que já está pronto.</dd>
+          <dd>Por quê: os painéis são abertos muito mais vezes do que uma produção é conferida, então eles ficam rápidos e sempre mostram o mesmo número.</dd>
+        </div>
+        <div>
+          <dt>Segurança desde o login</dt>
+          <dd>Senhas com hash, tokens com renovação, limite de tentativas na API e log de auditoria das ações.</dd>
+          <dd>Por quê: o sistema lida com produção e dinheiro da empresa, e cada alteração precisa ter dono.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="t-modulos">
+      <h2 id="t-modulos">Módulos</h2>
+      <ul class="fatos">
+        <li>Lançamento e conferência da produção, com motivo da perda</li>
+        <li>Painel executivo com filtro por fábrica</li>
+        <li>Pedidos de clientes, com mapa por cidade</li>
+        <li>Financeiro, estoque e relatórios semanais</li>
+        <li>Usuários, cargos, fábricas e log de auditoria</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-stack-caso">
+      <h2 id="t-stack-caso">Stack</h2>
+      <p class="stack">React · TypeScript · Chart.js · Leaflet · FastAPI · SQLAlchemy · PostgreSQL · Docker · Nginx · PWA</p>
+    </section>
+
+    <footer>
+      <p class="outros">Outros projetos: <a href="sentinel.html">DataOps Sentinel</a><a href="neuralpdf.html">NeuralPDF Intelligence</a><a href="astra.html">Astra K-Line Diagnostics</a></p>
+      <p>Vamos conversar: <a href="mailto:thales.sousa.lima23@gmail.com">thales.sousa.lima23@gmail.com</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

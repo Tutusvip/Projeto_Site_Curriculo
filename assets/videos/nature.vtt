@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:10.800
+Este é o sistema de gestão que eu desenvolvi para a Nature Tabacos, do levantamento de requisitos até a implantação. Os dados que aparecem aqui são fictícios.
+
+00:00:11.605 --> 00:00:26.485
+Comecei conversando com a equipe da empresa para entender a operação: quem produz, quem confere e quem decide. Por isso, cada perfil tem a sua própria tela. Aqui, o fiscal registra a produção feita no chão de fábrica.
+
+00:00:27.287 --> 00:00:33.071
+O formulário é curto e direto, para ser preenchido rápido, inclusive pelo celular.
+
+00:00:34.685 --> 00:00:43.157
+Uma regra que veio dessas conversas: nenhuma produção conta antes de ser conferida. O gerente audita cada lançamento.
+
+00:00:46.088 --> 00:00:56.120
+Se a quantidade aprovada for menor do que a declarada, o sistema exige o motivo da perda. É isso que permite analisar a causa raiz das perdas depois.
+
+00:00:56.920 --> 00:01:04.528
+O gestor acompanha tudo em um painel executivo, com produção, perdas e eficiência, e pode filtrar por fábrica.
+
+00:01:13.005 --> 00:01:20.397
+O sistema também cobre pedidos de clientes, financeiro e estoque, e cada cargo só vê o que a sua permissão libera.
+
+00:01:21.210 --> 00:01:26.874
+E as ações ficam registradas em um log de auditoria, com usuário, data e origem.
+
+00:01:27.684 --> 00:01:41.028
+Eu fiz o sistema inteiro: entendimento do negócio, especificação, banco de dados, backend, frontend e implantação com Docker. O código e os dados pertencem à empresa, por isso ficam privados.
