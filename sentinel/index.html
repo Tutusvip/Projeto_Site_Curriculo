@@ -151,8 +151,7 @@
 
     <section id="install" aria-labelledby="t-install">
       <h2 id="t-install">Install and activate</h2>
-      <p class="nota"><strong>Early access:</strong> the public Docker image is being prepared. Until it is listed, email <a href="mailto:thales.sousa.lima23@gmail.com">thales.sousa.lima23@gmail.com</a> to get access.</p>
-      <p>Run it with Docker against a read-only role (PostgreSQL 13+):</p>
+      <p>Run it with Docker against a read-only role (PostgreSQL 13+). Image: <a href="https://hub.docker.com/r/tutusvip/dataops-sentinel">tutusvip/dataops-sentinel</a>.</p>
 <pre><code>docker run --rm \
   -e SENTINEL_DSN=postgresql://sentinel_ro:pw@host.docker.internal:5432/mydb \
   -v sentinel-home:/home/sentinel/.sentinel \
