@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E141F">
+  <title>DataOps Sentinel: read-only governance auditor for PostgreSQL and ETL</title>
+  <meta name="description" content="Audit naming, structure, security, LGPD and ETL governance in PostgreSQL without changing a thing. MCP server for AI agents and a CLI for CI. Free edition; Pro from US$15/month.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="DataOps Sentinel: read-only governance auditor for PostgreSQL and ETL">
+  <meta property="og:description" content="MCP server + CLI. 80 rules, never writes to your database. Free edition; Pro from US$15/month.">
+  <meta property="og:url" content="https://tutusvip.github.io/Projeto_Site_Curriculo/sentinel/">
+  <meta property="og:image" content="https://tutusvip.github.io/Projeto_Site_Curriculo/assets/videos/sentinel.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Public+Sans:ital,wght@0,400..700;1,400&display=swap" rel="stylesheet">
+  <link rel="icon" href="../assets/images/sentinel-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <style>
+    .produto-marca { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.25rem; }
+    .produto-marca img { width: 64px; height: 64px; border-radius: 14px; }
+    .produto-marca span { color: var(--suave); font-size: .95rem; }
+    .planos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 0; padding: 0; list-style: none; }
+    .plano { background: var(--painel); border: 1px solid var(--linha); border-radius: 14px; padding: 1.5rem; display: flex; flex-direction: column; }
+    .plano.destaque { border-color: var(--ambar); }
+    .plano h3 { margin: 0 0 .35rem; font-size: 1.3rem; }
+    .preco { font-family: var(--display); font-size: 2.2rem; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; color: var(--texto); margin: .25rem 0 .1rem; }
+    .preco small { font-size: 1rem; font-weight: 500; color: var(--suave); }
+    .preco-br { color: var(--suave); font-size: .92rem; margin: 0 0 1rem; }
+    .plano ul { padding-left: 1.1rem; margin: 0 0 1.5rem; color: var(--texto-2); font-size: .97rem; flex: 1; }
+    .plano li + li { margin-top: .35rem; }
+    .plano .botao { justify-content: center; }
+    .comparacao { width: 100%; border-collapse: collapse; font-size: .97rem; }
+    .comparacao th, .comparacao td { text-align: left; padding: .7rem .5rem; border-bottom: 1px solid var(--linha); color: var(--texto-2); vertical-align: top; }
+    .comparacao th { color: var(--texto); font-family: var(--display); }
+    .comparacao td:nth-child(n+2), .comparacao th:nth-child(n+2) { text-align: center; width: 6rem; }
+    .sim { color: var(--verde); font-weight: 700; }
+    pre { background: #111925; border: 1px solid var(--linha); border-radius: 12px; padding: 1rem 1.25rem; overflow-x: auto; font-size: .88rem; line-height: 1.55; color: var(--texto-2); }
+    pre code { background: none; border: 0; padding: 0; }
+    .nota { color: var(--suave); font-size: .92rem; }
+    @media (max-width: 860px) { .planos { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="caso">
+  <a class="skip" href="#conteudo">Skip to content</a>
+  <header class="topo">
+    <div class="topo-in">
+      <a class="marca" href="../index.html">Thales Sousa</a>
+      <nav class="topo-nav" aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#install">Install</a>
+        <a href="legal.html">Terms</a>
+      </nav>
+      <a class="cta" href="#pricing">Get Pro</a>
+    </div>
+  </header>
+  <div class="caso-pagina">
+
+  <header class="caso-topo">
+    <div class="produto-marca">
+      <img src="../assets/images/sentinel-logo.svg" alt="" width="64" height="64">
+      <span>DataOps Sentinel</span>
+    </div>
+    <h1>Governance audits for PostgreSQL and ETL, without touching your data.</h1>
+    <p class="caso-lead">A read-only auditor that checks naming, structure, layered architecture, SQL quality, security, LGPD and the ETL that feeds your database, and returns each finding with the reason and a suggested fix in SQL.</p>
+    <p class="acoes"><a class="botao principal" href="#pricing">See pricing</a><a class="botao" href="#install">Try the free edition</a></p>
+  </header>
+
+  <figure class="video">
+    <video controls preload="metadata" playsinline poster="../assets/videos/sentinel.jpg"><source src="../assets/videos/sentinel.mp4" type="video/mp4"></video>
+    <figcaption>Sentinel running on a fictional database: CLI, report, and an AI agent using the MCP server.</figcaption>
+  </figure>
+
+  <main id="conteudo">
+
+    <section id="features" aria-labelledby="t-features">
+      <h2 id="t-features">What it does</h2>
+      <ul>
+        <li><strong>Read-only by design.</strong> The connection forces <code>default_transaction_read_only=on</code> and a <code>statement_timeout</code>; the recommended setup uses a read-only database role. Sentinel never changes your database.</li>
+        <li><strong>Two ways in, one engine.</strong> An MCP server for AI agents (Claude, Cursor, VS Code / Copilot, Gemini CLI) with compact, paginated answers, and a CLI for people and CI pipelines, with exit codes that fail the build on serious findings.</li>
+        <li><strong>80 built-in rules</strong> in 9 categories, customizable per project in <code>sentinel.yaml</code>.</li>
+        <li><strong>Actionable findings:</strong> why it matters and the suggested fix SQL for each one.</li>
+        <li><strong>History and diff</strong> between runs: see what is new, what was fixed, what persists.</li>
+        <li><strong>ETL audit</strong> (Pentaho, SQL scripts, dbt, Python/Airflow), read without executing anything.</li>
+      </ul>
+      <ul class="fatos">
+        <li><strong>80</strong> rules in 9 categories</li>
+        <li><strong>800+</strong> automated tests</li>
+        <li><strong>9</strong> MCP tools</li>
+        <li><strong>0</strong> writes to your database</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="t-editions">
+      <h2 id="t-editions">Free and Pro</h2>
+      <table class="comparacao">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><td>Naming, structure, layers, SQL, security and operations rules</td><td class="sim">yes</td><td class="sim">yes</td></tr>
+          <tr><td>MCP server, CLI, md / json / html reports, history and diff</td><td class="sim">yes</td><td class="sim">yes</td></tr>
+          <tr><td>LGPD rules (personal-data map, sensitive data, exposure)</td><td>&ndash;</td><td class="sim">yes</td></tr>
+          <tr><td>Data checks on a sample (<code>DAT_*</code>) and ETL governance (<code>ETL_*</code>, <code>etl audit</code>, <code>etl organize</code>)</td><td>&ndash;</td><td class="sim">yes</td></tr>
+          <tr><td>Client report in Portuguese and SARIF for GitHub code scanning</td><td>&ndash;</td><td class="sim">yes</td></tr>
+          <tr><td>Jira / GitHub issues and backup auditing (<code>--from-dump</code>)</td><td>&ndash;</td><td class="sim">yes</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Data checks are opt-in and return counts only: sampled values are never stored or returned.</p>
+    </section>
+
+    <section id="pricing" aria-labelledby="t-pricing">
+      <h2 id="t-pricing">Pricing</h2>
+      <ul class="planos">
+        <li class="plano">
+          <h3>Free</h3>
+          <p class="preco">US$0</p>
+          <p class="preco-br">Brasil: R$0</p>
+          <ul>
+            <li>All core rules</li>
+            <li>MCP server and CLI</li>
+            <li>md / json / html reports</li>
+          </ul>
+          <a class="botao" href="#install">Install</a>
+        </li>
+        <li class="plano destaque">
+          <h3>Pro monthly</h3>
+          <p class="preco">US$15 <small>/ month</small></p>
+          <p class="preco-br">Brasil: R$55 / m&ecirc;s</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>LGPD, data and ETL rules</li>
+            <li>Client report, SARIF, issues, <code>--from-dump</code></li>
+            <li>1 license key, up to 3 machines</li>
+          </ul>
+          <a class="botao principal" href="https://checkout.dodopayments.com/buy/pdt_0Nu8dlSeMRR5TkT9O0MCC?quantity=1">Buy monthly</a>
+        </li>
+        <li class="plano">
+          <h3>Pro yearly</h3>
+          <p class="preco">US$150 <small>/ year</small></p>
+          <p class="preco-br">Brasil: R$550 / ano</p>
+          <ul>
+            <li>Everything in Pro monthly</li>
+            <li>2 months free</li>
+            <li>1 license key, up to 3 machines</li>
+          </ul>
+          <a class="botao" href="https://checkout.dodopayments.com/buy/pdt_0Nu8dlYQRfZQEQDHq30Oa?quantity=1">Buy yearly</a>
+        </li>
+      </ul>
+      <p class="nota">Prices exclude sales tax / VAT, which is calculated at checkout for your country. Payments are processed by Dodo Payments, our Merchant of Record. Subscriptions renew automatically and can be cancelled at any time; see the <a href="legal.html#refunds">refund policy</a>.</p>
+    </section>
+
+    <section id="install" aria-labelledby="t-install">
+      <h2 id="t-install">Install and activate</h2>
+      <p class="nota"><strong>Early access:</strong> the public Docker image is being prepared. Until it is listed, email <a href="mailto:thales.sousa.lima23@gmail.com">thales.sousa.lima23@gmail.com</a> to get access.</p>
+      <p>Run it with Docker against a read-only role (PostgreSQL 13+):</p>
+<pre><code>docker run --rm \
+  -e SENTINEL_DSN=postgresql://sentinel_ro:pw@host.docker.internal:5432/mydb \
+  -v sentinel-home:/home/sentinel/.sentinel \
+  -v "$PWD/reports:/work/sentinel-reports" \
+  tutusvip/dataops-sentinel audit</code></pre>
+      <p>As an MCP server (Claude Desktop, Cursor and other MCP clients):</p>
+<pre><code>"command": "docker",
+"args": ["run", "-i", "--rm", "-e", "SENTINEL_DSN", "-e", "SENTINEL_LICENSE_KEY",
+         "tutusvip/dataops-sentinel", "serve"]</code></pre>
+      <p><strong>Activate Pro:</strong> after purchase you receive a license key by email. Set it in <code>SENTINEL_LICENSE_KEY</code> and run <code>sentinel license</code> to confirm the edition. The key is validated online at most once a day and keeps working offline for 14 days. Keep the <code>sentinel-home</code> volume so the activation is reused.</p>
+    </section>
+
+    <section aria-labelledby="t-faq">
+      <h2 id="t-faq">FAQ</h2>
+      <dl class="decisoes">
+        <div>
+          <dt>Does Sentinel send my data anywhere?</dt>
+          <dd>No. Reports stay on your machine. The only outbound calls are the license check to Dodo Payments (license key and an instance name, Pro only) and, if you configure them, Jira or GitHub to create issues from the CLI.</dd>
+        </div>
+        <div>
+          <dt>Can it break my production database?</dt>
+          <dd>It is built not to: every connection is read-only with a statement timeout, and the MCP server cannot create issues or rename ETL files. Use a read-only database role as well.</dd>
+        </div>
+        <div>
+          <dt>What happens if I cancel?</dt>
+          <dd>When the subscription ends, the key stops validating and Sentinel falls back to the Free edition. Your reports and configuration are kept.</dd>
+        </div>
+        <div>
+          <dt>Can I use one key on several machines?</dt>
+          <dd>Yes, on up to 3 machines per key.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <footer>
+      <p class="outros"><a href="legal.html">Terms of use</a><a href="legal.html#refunds">Refund policy</a><a href="legal.html#privacy">Privacy policy</a><a href="../projetos/sentinel.html">Case study (PT-BR)</a></p>
+      <p>Questions or support: <a href="mailto:thales.sousa.lima23@gmail.com">thales.sousa.lima23@gmail.com</a></p>
+    </footer>
+  </main>
+  </div>
+</body>
+</html>

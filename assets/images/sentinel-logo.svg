@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="DataOps Sentinel">
+  <rect width="512" height="512" rx="112" fill="#0E141F"/>
+  <path d="M256 84 L396 134 V252 C396 340 336 404 256 432 C176 404 116 340 116 252 V134 Z" fill="none" stroke="#F5B84B" stroke-width="28" stroke-linejoin="round"/>
+  <path d="M170 262 Q256 178 342 262 Q256 346 170 262 Z" fill="none" stroke="#5B6B82" stroke-width="20" stroke-linejoin="round"/>
+  <circle cx="256" cy="262" r="32" fill="#7DB4FF"/>
+</svg>
